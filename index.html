@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bezzeg Bank | Bezzeg Stúdió – Pénzügyi felület</title>
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --dark-gray: #171717;
+            --mid-gray: #404040;
+            --muted: #737373;
+            --border: #d4d4d4;
+            --light-bg: #f5f5f5;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--black);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- AUTH SCREEN --- */
+        #auth-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--black);
+            padding: 20px;
+        }
+
+        .auth-box {
+            background: var(--white);
+            width: 100%;
+            max-width: 420px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .auth-header {
+            background: var(--white);
+            color: var(--black);
+            padding: 28px 24px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .auth-header h1 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .auth-header p {
+            color: var(--muted);
+            font-size: 0.78rem;
+            margin-top: 4px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            background: var(--light-bg);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 13px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--muted);
+            transition: 0.15s;
+        }
+
+        .auth-tab.active {
+            background: var(--white);
+            color: var(--black);
+            box-shadow: inset 0 -2px 0 var(--black);
+        }
+
+        .auth-body { padding: 26px 24px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--dark-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.95rem;
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--black);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            font-size: 0.88rem;
+            color: var(--mid-gray);
+            cursor: pointer;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border: 1px solid var(--black);
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn-primary {
+            background: var(--black);
+            color: var(--white);
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--mid-gray);
+            border-color: var(--mid-gray);
+        }
+
+        .btn-solid {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .btn-solid:hover {
+            background: var(--mid-gray);
+            border-color: var(--mid-gray);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            border: 1px solid var(--border);
+            color: var(--black);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--black);
+            background: var(--light-bg);
+        }
+
+        .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+
+        /* --- MAIN APP --- */
+        #app-screen { display: none; flex-direction: column; min-height: 100vh; }
+
+        header {
+            background: var(--black);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-bar {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand { display: flex; align-items: center; gap: 14px; }
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            background: var(--white);
+            color: var(--black);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-title h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .brand-title span {
+            font-size: 0.75rem;
+            color: #a3a3a3;
+            letter-spacing: 0.6px;
+        }
+
+        .user-status { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .balance-pill {
+            background: var(--dark-gray);
+            border: 1px solid #404040;
+            color: var(--white);
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .header-btn {
+            background: transparent;
+            border: 1px solid #404040;
+            color: #e5e5e5;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .header-btn:hover {
+            border-color: var(--white);
+            color: var(--white);
+        }
+
+        .nav-tabs {
+            background: var(--dark-gray);
+            border-top: 1px solid #262626;
+        }
+
+        .nav-container {
+            max-width: 1160px;
+            margin: 0 auto;
+            display: flex;
+            overflow-x: auto;
+            padding: 0 20px;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: #a3a3a3;
+            padding: 13px 18px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: 0.15s;
+        }
+
+        .nav-btn:hover { color: var(--white); }
+        .nav-btn.active {
+            color: var(--white);
+            border-bottom-color: var(--white);
+        }
+
+        main {
+            max-width: 1160px;
+            width: 100%;
+            margin: 28px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.18s ease; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(3px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+
+        .card {
+            background: var(--white);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            padding: 24px;
+            margin-bottom: 22px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--black);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        /* --- MONOCHROME ACCOUNT CARD --- */
+        .virtual-card {
+            background: var(--black);
+            color: var(--white);
+            border-radius: 6px;
+            padding: 26px;
+            margin-bottom: 22px;
+            border: 1px solid var(--black);
+        }
+
+        .vc-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            color: #a3a3a3;
+        }
+
+        .vc-balance {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 20px;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.5px;
+        }
+
+        .vc-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #d4d4d4;
+            border-top: 1px solid #262626;
+            padding-top: 14px;
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 13px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+        th {
+            background: var(--light-bg);
+            font-weight: 700;
+            color: var(--mid-gray);
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 0.5px;
+        }
+
+        .badge {
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-admin {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .badge-user {
+            background: var(--light-bg);
+            color: var(--mid-gray);
+            border: 1px solid var(--border);
+        }
+
+        .badge-status {
+            background: var(--dark-gray);
+            color: var(--white);
+            border: 1px solid #404040;
+        }
+
+        .tx-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border);
+            gap: 12px;
+        }
+        .tx-item:last-child { border-bottom: none; }
+
+        .tx-in { color: var(--black); font-weight: 800; }
+        .tx-out { color: var(--muted); font-weight: 600; }
+
+        #toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--black);
+            color: var(--white);
+            padding: 14px 20px;
+            border-radius: 4px;
+            border: 1px solid #404040;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transform: translateY(150%);
+            transition: transform 0.25s ease;
+            z-index: 1000;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        #toast.show { transform: translateY(0); }
+
+        footer {
+            background: var(--white);
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 18px;
+            font-size: 0.82rem;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HITELESÍTÉSI KÉPERNYŐ -->
+    <div id="auth-screen">
+        <div class="auth-box">
+            <div class="auth-header">
+                <h1>Bezzeg Bank</h1>
+                <p>Bezzeg Stúdió – Pénzügyi felület</p>
+            </div>
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tab-btn-login" onclick="switchAuthTab('login')">Bejelentkezés</button>
+                <button class="auth-tab" id="tab-btn-register" onclick="switchAuthTab('register')">Regisztráció</button>
+            </div>
+            <div class="auth-body">
+                <!-- Bejelentkezés -->
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Felhasználónév</label>
+                        <input type="text" id="login-user" class="form-control" required placeholder="Felhasználónév">
+                    </div>
+                    <div class="form-group">
+                        <label>Jelszó</label>
+                        <input type="password" id="login-pass" class="form-control" required placeholder="••••••••">
+                    </div>
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="login-remember" checked>
+                        <span>Emlékezzen rám ezen az eszközön</span>
+                    </label>
+                    <button type="submit" class="btn btn-primary">Belépés</button>
+                </form>
+
+                <!-- Regisztráció -->
+                <form id="register-form" style="display: none;" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Felhasználónév</label>
+                        <input type="text" id="reg-user" class="form-control" required minlength="3" placeholder="pl. NagyPéter">
+                    </div>
+                    <div class="form-group">
+                        <label>Jelszó</label>
+                        <input type="password" id="reg-pass" class="form-control" required minlength="4" placeholder="Legalább 4 karakter">
+                    </div>
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="reg-remember" checked>
+                        <span>Emlékezzen rám (automatikus belépés)</span>
+                    </label>
+                    <button type="submit" class="btn btn-primary">Számlanyitás (0 Ft)</button>
+                </form>
+                <div id="db-status" style="font-size: 0.78rem; color: var(--muted); margin-top: 14px; text-align: center;">
+                    Kapcsolódás a rendszerhez...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FŐ ALKALMAZÁS -->
+    <div id="app-screen">
+        <header>
+            <div class="top-bar">
+                <div class="brand">
+                    <div class="brand-logo">BB</div>
+                    <div class="brand-title">
+                        <h1>Bezzeg Bank</h1>
+                        <span>Bezzeg Stúdió – Pénzügyi felület</span>
+                    </div>
+                </div>
+                <div class="user-status">
+                    <div style="text-align: right;">
+                        <div style="font-weight: 700; font-size: 0.92rem;" id="header-username">-</div>
+                        <div style="font-size: 0.75rem; color: #a3a3a3;" id="header-role">Ügyfél</div>
+                    </div>
+                    <div class="balance-pill" id="header-balance">0 Ft</div>
+                    <button class="header-btn" onclick="syncFromCloud(true)">Frissítés</button>
+                    <button class="header-btn" onclick="logout()">Kilépés</button>
+                </div>
+            </div>
+            <nav class="nav-tabs">
+                <div class="nav-container">
+                    <button class="nav-btn active" onclick="openTab('tab-dashboard', this)">Áttekintés & Utalás</button>
+                    <button class="nav-btn" onclick="openTab('tab-loans', this)">Hitelközpont</button>
+                    <button class="nav-btn" onclick="openTab('tab-earn', this)">Pénzszerzés</button>
+                    <button class="nav-btn" onclick="openTab('tab-leaderboard', this)">Toplista & Elszámolás</button>
+                    <button class="nav-btn" onclick="openTab('tab-admins', this)">Adminisztráció</button>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <!-- 1. FÜL: ÁTTEKINTÉS & UTALÁS -->
+            <section id="tab-dashboard" class="tab-content active">
+                <div class="grid-2">
+                    <div>
+                        <div class="virtual-card">
+                            <div class="vc-top">
+                                <span style="font-weight: 700;">BEZZEG BANK SZÁMLA</span>
+                                <span class="badge badge-status">AKTÍV</span>
+                            </div>
+                            <div style="font-size: 0.78rem; color: #a3a3a3; text-transform: uppercase; letter-spacing: 0.5px;">Elérhető egyenleg</div>
+                            <div class="vc-balance" id="card-balance">0 Ft</div>
+                            <div class="vc-details">
+                                <div>
+                                    <div style="font-size: 0.68rem; color: #737373;">SZÁMLATULAJDONOS</div>
+                                    <div id="card-owner" style="font-weight: 600;">-</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.68rem; color: #737373;">SZÁMLASZÁM</div>
+                                    <div id="card-iban" style="font-family: monospace;">BZ00-0000-0000</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Átutalás indítása</h2>
+                            </div>
+                            <form onsubmit="handleTransfer(event)">
+                                <div class="form-group">
+                                    <label>Címzett</label>
+                                    <select id="tx-recipient" class="form-control" required>
+                                        <option value="">Válassz címzettet...</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Összeg (Ft)</label>
+                                    <input type="number" id="tx-amount" class="form-control" min="1" required placeholder="pl. 5000">
+                                </div>
+                                <div class="form-group">
+                                    <label>Közlemény</label>
+                                    <input type="text" id="tx-message" class="form-control" maxlength="120" required placeholder="pl. Kellékbeszerzés / Jelenet díjazás">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Utalás végrehajtása</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Tranzakciós napló</h2>
+                        </div>
+                        <div id="tx-history-list" style="max-height: 550px; overflow-y: auto;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. FÜL: HITELKÖZPONT -->
+            <section id="tab-loans" class="tab-content">
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Hiteligénylés</h2>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--mid-gray); margin-bottom: 18px;">
+                            A Bezzeg Bank <b>10%-os kezelési költséggel</b> biztosít előleget. A fennálló hiteltartozás a végső elszámolásnál levonásra kerül az egyenlegből.
+                        </p>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <button class="btn btn-outline" onclick="takeLoan(1000)">+ 1 000 Ft (Vissza: 1 100 Ft)</button>
+                            <button class="btn btn-outline" onclick="takeLoan(5000)">+ 5 000 Ft (Vissza: 5 500 Ft)</button>
+                            <button class="btn btn-outline" onclick="takeLoan(10000)">+ 10 000 Ft (Vissza: 11 000 Ft)</button>
+                            <button class="btn btn-outline" onclick="takeLoan(25000)">+ 25 000 Ft (Vissza: 27 500 Ft)</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Aktuális hiteltartozás</h2>
+                        </div>
+                        <div style="font-size: 0.85rem; color: var(--muted); text-transform: uppercase;">Fennálló tartozás (kamatokkal):</div>
+                        <div style="font-size: 2.2rem; font-weight: 800; color: var(--black); margin: 10px 0 20px; font-variant-numeric: tabular-nums;" id="loan-debt-display">0 Ft</div>
+                        
+                        <form onsubmit="repayLoan(event)">
+                            <div class="form-group">
+                                <label>Törleszteni kívánt összeg (Ft)</label>
+                                <input type="number" id="repay-amount" class="form-control" min="1" required placeholder="Összeg megadása...">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Hitel törlesztése</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. FÜL: PÉNZSZERZÉS -->
+            <section id="tab-earn" class="tab-content">
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Stáb Jelenléti Bónusz</h3>
+                        </div>
+                        <p style="font-size: 0.88rem; color: var(--mid-gray); margin-bottom: 18px;">
+                            Óránként egy alkalommal igényelhető rendszeres támogatás.
+                        </p>
+                        <button class="btn btn-primary" onclick="claimBonus()">+ 500 Ft Igénylése</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Adatblokk Hitelesítés</h3>
+                        </div>
+                        <p style="font-size: 0.88rem; color: var(--mid-gray); margin-bottom: 18px;">
+                            Manuális hitelesítési feladat kisebb jóváírásokért.
+                        </p>
+                        <button class="btn btn-outline" style="width: 100%;" onclick="mineCoin()">Hitelesítés (+50 Ft)</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Kockázati Befektetés</h3>
+                        </div>
+                        <p style="font-size: 0.88rem; color: var(--mid-gray); margin-bottom: 14px;">
+                            50% esély a feltett tét megduplázására.
+                        </p>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="number" id="bet-amount" class="form-control" min="100" value="500">
+                            <button class="btn btn-solid" onclick="playStockMarket()">Befektet</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. FÜL: TOPLISTA & ELSZÁMOLÁS -->
+            <section id="tab-leaderboard" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Vagyoni Toplista & Elszámolási Táblázat</h2>
+                        <span style="font-size: 0.82rem; color: var(--muted);">Nettó elszámolandó = Egyenleg − Hitel</span>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Név</th>
+                                    <th>Státusz</th>
+                                    <th>Számlaegyenleg</th>
+                                    <th>Hitel tartozás</th>
+                                    <th>Nettó elszámolandó</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboard-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. FÜL: ADMINISZTRÁCIÓ -->
+            <section id="tab-admins" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Adminisztrátorok</h2>
+                    </div>
+                    <p style="font-size: 0.88rem; color: var(--mid-gray); margin-bottom: 16px;">
+                        A kezdő összegek kiosztására és a forgatás végi elszámolás felügyeletére jogosult személyek:
+                    </p>
+                    <div id="admin-list-container" class="grid-3"></div>
+                </div>
+
+                <!-- Csak Adminoknak látható vezérlőpult -->
+                <div class="card" id="admin-control-panel" style="display: none; border: 2px solid var(--black);">
+                    <div class="card-header">
+                        <h2 class="card-title">Jegybanki Kezelőpult (Kezdőösszeg / Módosítás)</h2>
+                        <span class="badge badge-admin">Admin</span>
+                    </div>
+                    <form onsubmit="adminModifyBalance(event)" style="display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end;">
+                        <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 180px;">
+                            <label>Felhasználó</label>
+                            <select id="admin-target-user" class="form-control"></select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 160px;">
+                            <label>Összeg (+ / - Ft)</label>
+                            <input type="number" id="admin-amount" class="form-control" required placeholder="pl. 10000 vagy -2000">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 180px;">
+                            <label>Közlemény</label>
+                            <input type="text" id="admin-reason" class="form-control" placeholder="pl. Kezdő keret kiosztása">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 150px;">
+                            <label>Jogosultság</label>
+                            <select id="admin-role-select" class="form-control">
+                                <option value="keep">Rang megtartása</option>
+                                <option value="admin">Adminná tétel</option>
+                                <option value="user">Ügyféllé tétel</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-solid">Végrehajtás</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            &copy; 2026 <strong>Bezzeg Bank</strong> — Bezzeg Stúdió – Pénzügyi felület. <br>
+            <span style="font-size: 0.75rem;">Belső elszámolási rendszer: a forgatások lezárásáig minden tranzakció virtuális egyenlegen történik.</span>
+        </footer>
+    </div>
+
+    <div id="toast">Értesítés</div>
+
+    <script>
+        const BIN_ID = "6b1da4e19ae09061bbaa6478";
+        const API_KEY = "$2a$10$XlZvBjXC4VFaS6/yKDLLh.loULmAmPaegdr70E7wktM6rfVcz64Hy";
+
+        const API_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+        const SESSION_KEY = 'bezzeg_bank_jsonbin_user';
+        
+        let currentUser = null;
+        let db = { users: {}, transactions: [] };
+        let isSyncing = false;
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        function formatMoney(num) {
+            return Number(num).toLocaleString('hu-HU') + ' Ft';
+        }
+
+        // --- ADATBÁZIS OLVASÁSA ÉS MENTÉSE (JSONBin) ---
+        async function syncFromCloud(manual = false) {
+            if (isSyncing) return;
+            isSyncing = true;
+            try {
+                const res = await fetch(`${API_URL}/latest`, {
+                    headers: { 'X-Master-Key': API_KEY }
+                });
+                if (!res.ok) throw new Error("Hálózati hiba");
+                const json = await res.json();
+                
+                if (!json.record || !json.record.users) {
+                    db = {
+                        users: {
+                            "admin": {
+                                username: "admin",
+                                password: "123" === "admin123" ? "123" : "admin123",
+                                balance: 0,
+                                debt: 0,
+                                role: "admin",
+                                iban: "BZ01-0000-0001",
+                                lastBonus: 0
+                            }
+                        },
+                        transactions: []
+                    };
+                    await saveToCloud();
+                } else {
+                    db = json.record;
+                    if (!db.transactions) db.transactions = [];
+                }
+
+                document.getElementById('db-status').textContent = 'Kapcsolódva a szerverhez';
+                if (currentUser && db.users[currentUser]) renderAll();
+                if (manual) showToast('Adatok frissítve.');
+            } catch (err) {
+                console.error(err);
+                document.getElementById('db-status').textContent = 'Hiba a szerverkapcsolatban.';
+            } finally {
+                isSyncing = false;
+            }
+        }
+
+        async function saveToCloud() {
+            try {
+                await fetch(API_URL, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Master-Key': API_KEY
+                    },
+                    body: JSON.stringify(db)
+                });
+                if (currentUser) renderAll();
+            } catch (err) {
+                showToast('Hiba történt a mentés során.');
+            }
+        }
+
+        // --- HITELESÍTÉS ---
+        function switchAuthTab(tab) {
+            document.getElementById('tab-btn-login').classList.toggle('active', tab === 'login');
+            document.getElementById('tab-btn-register').classList.toggle('active', tab === 'register');
+            document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
+            document.getElementById('register-form').style.display = tab === 'register' ? 'block' : 'none';
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            await syncFromCloud();
+            const u = document.getElementById('login-user').value.trim();
+            const p = document.getElementById('login-pass').value;
+            const rem = document.getElementById('login-remember').checked;
+
+            if (db.users[u] && db.users[u].password === p) {
+                loginSuccess(u, rem);
+            } else {
+                showToast('Hibás felhasználónév vagy jelszó.');
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            await syncFromCloud();
+            const u = document.getElementById('reg-user').value.trim();
+            const p = document.getElementById('reg-pass').value;
+            const rem = document.getElementById('reg-remember').checked;
+
+            if (db.users[u]) {
+                return showToast('Ez a felhasználónév már foglalt.');
+            }
+
+            const randomIban = `BZ01-${Math.floor(1000+Math.random()*9000)}-${Math.floor(1000+Math.random()*9000)}`;
+            db.users[u] = {
+                username: u,
+                password: p,
+                balance: 0,
+                debt: 0,
+                role: 'user',
+                iban: randomIban,
+                lastBonus: 0
+            };
+
+            db.transactions.unshift({
+                from: 'Bezzeg Bank',
+                to: u,
+                amount: 0,
+                message: 'Új számla megnyitva (0 Ft kezdőegyenleg)',
+                date: new Date().toLocaleString('hu-HU')
+            });
+
+            await saveToCloud();
+            loginSuccess(u, rem);
+            showToast('Sikeres regisztráció. Kezdőegyenleg: 0 Ft.');
+        }
+
+        function loginSuccess(username, remember) {
+            currentUser = username;
+            if (remember) {
+                localStorage.setItem(SESSION_KEY, username);
+            } else {
+                sessionStorage.setItem(SESSION_KEY, username);
+            }
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('app-screen').style.display = 'flex';
+            renderAll();
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem(SESSION_KEY);
+            sessionStorage.removeItem(SESSION_KEY);
+            document.getElementById('app-screen').style.display = 'none';
+            document.getElementById('auth-screen').style.display = 'flex';
+        }
+
+        // --- NAVIGÁCIÓ ---
+        function openTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // --- ÁTUTALÁS ---
+        async function handleTransfer(e) {
+            e.preventDefault();
+            await syncFromCloud();
+            const to = document.getElementById('tx-recipient').value;
+            const amount = parseInt(document.getElementById('tx-amount').value);
+            const msg = document.getElementById('tx-message').value.trim();
+            const sender = db.users[currentUser];
+            const receiver = db.users[to];
+
+            if (!receiver) return showToast('Válassz érvényes címzettet.');
+            if (to === currentUser) return showToast('Saját magadnak nem utalhatsz.');
+            if (amount <= 0 || sender.balance < amount) return showToast('Nincs elegendő fedezet a számládon.');
+
+            sender.balance -= amount;
+            receiver.balance += amount;
+            db.transactions.unshift({
+                from: currentUser,
+                to: to,
+                amount: amount,
+                message: msg,
+                date: new Date().toLocaleString('hu-HU')
+            });
+
+            e.target.reset();
+            await saveToCloud();
+            showToast(`Átutalva: ${formatMoney(amount)} (${to})`);
+        }
+
+        // --- HITELEK ---
+        async function takeLoan(amount) {
+            await syncFromCloud();
+            const user = db.users[currentUser];
+            if (user.debt + amount > 100000) {
+                return showToast('Elérted a maximális 100 000 Ft hitelkeretet.');
+            }
+            const totalRepay = Math.round(amount * 1.10);
+            user.balance += amount;
+            user.debt += totalRepay;
+            db.transactions.unshift({
+                from: 'Bezzeg Bank Hitelosztály',
+                to: currentUser,
+                amount: amount,
+                message: `Hitel folyósítás (visszafizetendő: ${formatMoney(totalRepay)})`,
+                date: new Date().toLocaleString('hu-HU')
+            });
+            await saveToCloud();
+            showToast(`${formatMoney(amount)} hitel jóváírva.`);
+        }
+
+        async function repayLoan(e) {
+            e.preventDefault();
+            await syncFromCloud();
+            const user = db.users[currentUser];
+            let amount = parseInt(document.getElementById('repay-amount').value);
+            if (user.debt <= 0) return showToast('Nincs fennálló hiteltartozásod.');
+            if (amount > user.debt) amount = user.debt;
+            if (user.balance < amount) return showToast('Nincs elég egyenleged a törlesztéshez.');
+
+            user.balance -= amount;
+            user.debt -= amount;
+            db.transactions.unshift({
+                from: currentUser,
+                to: 'Bezzeg Bank Hitelosztály',
+                amount: amount,
+                message: 'Hiteltörlesztés',
+                date: new Date().toLocaleString('hu-HU')
+            });
+            e.target.reset();
+            await saveToCloud();
+            showToast(`Törlesztve: ${formatMoney(amount)}`);
+        }
+
+        // --- PÉNZSZERZÉS ---
+        async function claimBonus() {
+            await syncFromCloud();
+            const user = db.users[currentUser];
+            const now = Date.now();
+            const cooldown = 3600000;
+            if (now - (user.lastBonus || 0) < cooldown) {
+                const minsLeft = Math.ceil((cooldown - (now - user.lastBonus)) / 60000);
+                return showToast(`Még ${minsLeft} percet kell várnod a következő bónuszig.`);
+            }
+            user.lastBonus = now;
+            user.balance += 500;
+            db.transactions.unshift({
+                from: 'Bezzeg Stúdió Támogatás',
+                to: currentUser,
+                amount: 500,
+                message: 'Stáb jelenléti bónusz',
+                date: new Date().toLocaleString('hu-HU')
+            });
+            await saveToCloud();
+            showToast('+500 Ft jóváírva.');
+        }
+
+        async function mineCoin() {
+            await syncFromCloud();
+            db.users[currentUser].balance += 50;
+            await saveToCloud();
+            showToast('Hitelesítve: +50 Ft');
+        }
+
+        async function playStockMarket() {
+            await syncFromCloud();
+            const user = db.users[currentUser];
+            const bet = parseInt(document.getElementById('bet-amount').value);
+            if (isNaN(bet) || bet < 100) return showToast('Minimum tét: 100 Ft');
+            if (user.balance < bet) return showToast('Nincs elég pénzed a számládon.');
+
+            if (Math.random() >= 0.5) {
+                user.balance += bet;
+                showToast(`Nyereség: +${formatMoney(bet)}`);
+            } else {
+                user.balance -= bet;
+                showToast(`Veszteség: -${formatMoney(bet)}`);
+            }
+            await saveToCloud();
+        }
+
+        // --- ADMIN FUNKCIÓK ---
+        async function adminModifyBalance(e) {
+            e.preventDefault();
+            await syncFromCloud();
+            if (db.users[currentUser].role !== 'admin') return;
+
+            const target = document.getElementById('admin-target-user').value;
+            const amount = parseInt(document.getElementById('admin-amount').value);
+            const reason = document.getElementById('admin-reason').value.trim() || 'Jegybanki kezdőösszeg / módosítás';
+            const roleChange = document.getElementById('admin-role-select').value;
+
+            const targetData = db.users[target];
+            if (!targetData) return;
+
+            targetData.balance += amount;
+            if (roleChange !== 'keep') targetData.role = roleChange;
+
+            db.transactions.unshift({
+                from: `Admin (${currentUser})`,
+                to: target,
+                amount: amount,
+                message: reason,
+                date: new Date().toLocaleString('hu-HU')
+            });
+
+            e.target.reset();
+            await saveToCloud();
+            showToast(`${target} egyenlege módosítva (${formatMoney(amount)}).`);
+        }
+
+        // --- MEGJELENÍTÉS ---
+        function renderAll() {
+            const user = db.users[currentUser];
+            if (!user) return;
+
+            document.getElementById('header-username').textContent = user.username;
+            document.getElementById('header-role').textContent = user.role === 'admin' ? 'Adminisztrátor' : 'Ügyfél';
+            document.getElementById('header-balance').textContent = formatMoney(user.balance);
+            document.getElementById('card-balance').textContent = formatMoney(user.balance);
+            document.getElementById('card-owner').textContent = user.username.toUpperCase();
+            document.getElementById('card-iban').textContent = user.iban;
+            document.getElementById('loan-debt-display').textContent = formatMoney(user.debt);
+
+            const userNames = Object.keys(db.users).sort();
+            const recipientSelect = document.getElementById('tx-recipient');
+            const currentSelected = recipientSelect.value;
+            recipientSelect.innerHTML = '<option value="">Válassz címzettet...</option>' + 
+                userNames.filter(u => u !== currentUser)
+                .map(u => `<option value="${u}">${u}</option>`).join('');
+            recipientSelect.value = currentSelected;
+
+            const adminSelect = document.getElementById('admin-target-user');
+            const currentAdminTarget = adminSelect.value;
+            adminSelect.innerHTML = userNames
+                .map(u => `<option value="${u}">${u} (Jelenleg: ${formatMoney(db.users[u].balance)})</option>`).join('');
+            if (currentAdminTarget && db.users[currentAdminTarget]) adminSelect.value = currentAdminTarget;
+
+            // Tranzakciók
+            document.getElementById('tx-history-list').innerHTML = db.transactions.slice(0, 40).map(tx => {
+                const isIncoming = tx.to === currentUser;
+                const isOutgoing = tx.from === currentUser;
+                const cls = isIncoming ? 'tx-in' : (isOutgoing ? 'tx-out' : '');
+                const sign = isIncoming ? '+' : (isOutgoing ? '-' : '');
+                return `
+                    <div class="tx-item">
+                        <div>
+                            <div style="font-weight: 600;">${tx.from} &rarr; ${tx.to}</div>
+                            <div style="font-size: 0.8rem; color: var(--muted);">„${tx.message}” • ${tx.date}</div>
+                        </div>
+                        <div class="${cls}" style="white-space: nowrap; font-variant-numeric: tabular-nums;">${sign}${formatMoney(tx.amount)}</div>
+                    </div>
+                `;
+            }).join('') || '<p style="color:var(--muted)">Még nincs rögzített tranzakció.</p>';
+
+            // Toplista & Elszámolás
+            const sortedUsers = Object.values(db.users).sort((a, b) => (b.balance - b.debt) - (a.balance - a.debt));
+            document.getElementById('leaderboard-body').innerHTML = sortedUsers.map((u, idx) => {
+                const netWorth = u.balance - u.debt;
+                return `
+                    <tr>
+                        <td style="font-weight: 700;">${idx + 1}.</td>
+                        <td style="font-weight: 600;">${u.username}</td>
+                        <td><span class="badge ${u.role === 'admin' ? 'badge-admin' : 'badge-user'}">${u.role === 'admin' ? 'Admin' : 'Ügyfél'}</span></td>
+                        <td style="font-variant-numeric: tabular-nums;">${formatMoney(u.balance)}</td>
+                        <td style="font-variant-numeric: tabular-nums; color: ${u.debt > 0 ? 'var(--black)' : 'var(--muted)'};">${formatMoney(u.debt)}</td>
+                        <td style="font-weight: 800; font-variant-numeric: tabular-nums;">${formatMoney(netWorth)}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Adminok fül
+            const admins = Object.values(db.users).filter(u => u.role === 'admin');
+            document.getElementById('admin-list-container').innerHTML = admins.map(a => `
+                <div style="border: 1px solid var(--border); padding: 16px; border-radius: 4px; background: var(--light-bg);">
+                    <div style="font-weight: 700; font-size: 1rem;">${a.username}</div>
+                    <div style="font-size: 0.8rem; color: var(--muted); margin-top: 2px;">Bezzeg Stúdió Adminisztrátor</div>
+                    <div style="font-size: 0.8rem; margin-top: 8px; font-family: monospace;">${a.iban}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('admin-control-panel').style.display = user.role === 'admin' ? 'block' : 'none';
+        }
+
+        window.onload = async () => {
+            await syncFromCloud();
+            const savedUser = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+            if (savedUser && db.users[savedUser]) {
+                loginSuccess(savedUser, !!localStorage.getItem(SESSION_KEY));
+            }
+            setInterval(() => {
+                if (currentUser) syncFromCloud(false);
+            }, 15000);
+        };
+    </script>
+</body>
+</html>
