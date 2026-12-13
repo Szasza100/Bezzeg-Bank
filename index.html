@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bezzeg Bank | Bezzeg Stúdió – Pénzügyi felület</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
             --black: #0a0a0a;
@@ -23,7 +24,13 @@
         }
 
         body {
-            background-color: var(--light-bg);
+            background-color: var(--black);
+            background-image: url('hatt.png');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            image-rendering: auto;
             color: var(--black);
             line-height: 1.5;
             min-height: 100vh;
@@ -37,17 +44,18 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--black);
+            background: rgba(10, 10, 10, 0.45);
+            backdrop-filter: blur(2px);
             padding: 20px;
         }
 
         .auth-box {
-            background: var(--white);
+            background: rgba(255, 255, 255, 0.96);
             width: 100%;
             max-width: 420px;
             border: 1px solid var(--border);
             border-radius: 6px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
             overflow: hidden;
         }
 
@@ -111,6 +119,12 @@
             letter-spacing: 0.4px;
         }
 
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
         .form-control {
             width: 100%;
             padding: 10px 12px;
@@ -121,10 +135,23 @@
             color: var(--black);
         }
 
-        .form-control:focus {
-            outline: none;
-            border-color: var(--black);
+        .password-wrapper .form-control { padding-right: 40px; }
+        .form-control:focus { outline: none; border-color: var(--black); }
+
+        .toggle-pass-btn {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            transition: color 0.15s;
         }
+        .toggle-pass-btn:hover { color: var(--black); }
 
         .checkbox-group {
             display: flex;
@@ -155,37 +182,19 @@
             color: var(--white);
             width: 100%;
         }
+        .btn-primary:hover { background: var(--mid-gray); border-color: var(--mid-gray); }
 
-        .btn-primary:hover {
-            background: var(--mid-gray);
-            border-color: var(--mid-gray);
-        }
-
-        .btn-solid {
-            background: var(--black);
-            color: var(--white);
-        }
-
-        .btn-solid:hover {
-            background: var(--mid-gray);
-            border-color: var(--mid-gray);
-        }
-
-        .btn-outline {
-            background: var(--white);
-            border: 1px solid var(--border);
-            color: var(--black);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--black);
-            background: var(--light-bg);
-        }
-
-        .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+        .btn-solid { background: var(--black); color: var(--white); }
+        .btn-solid:hover { background: var(--mid-gray); border-color: var(--mid-gray); }
 
         /* --- MAIN APP --- */
-        #app-screen { display: none; flex-direction: column; min-height: 100vh; }
+        #app-screen {
+            display: none;
+            flex-direction: column;
+            min-height: 100vh;
+            background: rgba(245, 245, 245, 0.86);
+            backdrop-filter: blur(2px);
+        }
 
         header {
             background: var(--black);
@@ -257,17 +266,9 @@
             cursor: pointer;
             transition: 0.15s;
         }
+        .header-btn:hover { border-color: var(--white); color: var(--white); }
 
-        .header-btn:hover {
-            border-color: var(--white);
-            color: var(--white);
-        }
-
-        .nav-tabs {
-            background: var(--dark-gray);
-            border-top: 1px solid #262626;
-        }
-
+        .nav-tabs { background: var(--dark-gray); border-top: 1px solid #262626; }
         .nav-container {
             max-width: 1160px;
             margin: 0 auto;
@@ -288,12 +289,8 @@
             white-space: nowrap;
             transition: 0.15s;
         }
-
         .nav-btn:hover { color: var(--white); }
-        .nav-btn.active {
-            color: var(--white);
-            border-bottom-color: var(--white);
-        }
+        .nav-btn.active { color: var(--white); border-bottom-color: var(--white); }
 
         main {
             max-width: 1160px;
@@ -311,15 +308,16 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; align-items: start; }
         .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
 
         .card {
-            background: var(--white);
+            background: rgba(255, 255, 255, 0.96);
             border-radius: 6px;
             border: 1px solid var(--border);
             padding: 24px;
             margin-bottom: 22px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
         }
 
         .card-header {
@@ -341,29 +339,29 @@
 
         /* --- MONOCHROME ACCOUNT CARD --- */
         .virtual-card {
-            background: var(--black);
+            background: rgba(10, 10, 10, 0.96);
             color: var(--white);
             border-radius: 6px;
-            padding: 26px;
-            margin-bottom: 22px;
+            padding: 28px;
             border: 1px solid var(--black);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
         }
 
         .vc-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 24px;
+            margin-bottom: 28px;
             font-size: 0.8rem;
             letter-spacing: 1px;
             color: #a3a3a3;
         }
 
         .vc-balance {
-            font-size: 2.2rem;
+            font-size: 2.3rem;
             font-weight: 800;
             color: var(--white);
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             font-variant-numeric: tabular-nums;
             letter-spacing: -0.5px;
         }
@@ -374,7 +372,7 @@
             font-size: 0.85rem;
             color: #d4d4d4;
             border-top: 1px solid #262626;
-            padding-top: 14px;
+            padding-top: 16px;
         }
 
         table { width: 100%; border-collapse: collapse; }
@@ -401,36 +399,9 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
-
-        .badge-admin {
-            background: var(--black);
-            color: var(--white);
-        }
-
-        .badge-user {
-            background: var(--light-bg);
-            color: var(--mid-gray);
-            border: 1px solid var(--border);
-        }
-
-        .badge-status {
-            background: var(--dark-gray);
-            color: var(--white);
-            border: 1px solid #404040;
-        }
-
-        .tx-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 13px 0;
-            border-bottom: 1px solid var(--border);
-            gap: 12px;
-        }
-        .tx-item:last-child { border-bottom: none; }
-
-        .tx-in { color: var(--black); font-weight: 800; }
-        .tx-out { color: var(--muted); font-weight: 600; }
+        .badge-admin { background: var(--black); color: var(--white); }
+        .badge-user { background: var(--light-bg); color: var(--mid-gray); border: 1px solid var(--border); }
+        .badge-status { background: var(--dark-gray); color: var(--white); border: 1px solid #404040; }
 
         #toast {
             position: fixed;
@@ -447,11 +418,12 @@
             z-index: 1000;
             font-size: 0.9rem;
             font-weight: 500;
+            max-width: 380px;
         }
         #toast.show { transform: translateY(0); }
 
         footer {
-            background: var(--white);
+            background: rgba(255, 255, 255, 0.95);
             color: var(--muted);
             border-top: 1px solid var(--border);
             text-align: center;
@@ -471,19 +443,24 @@
                 <p>Bezzeg Stúdió – Pénzügyi felület</p>
             </div>
             <div class="auth-tabs">
-                <button class="auth-tab active" id="tab-btn-login" onclick="switchAuthTab('login')">Bejelentkezés</button>
-                <button class="auth-tab" id="tab-btn-register" onclick="switchAuthTab('register')">Regisztráció</button>
+                <button type="button" class="auth-tab active" id="tab-btn-login" onclick="switchAuthTab('login')">Bejelentkezés</button>
+                <button type="button" class="auth-tab" id="tab-btn-register" onclick="switchAuthTab('register')">Regisztráció</button>
             </div>
             <div class="auth-body">
                 <!-- Bejelentkezés -->
                 <form id="login-form" onsubmit="handleLogin(event)">
                     <div class="form-group">
                         <label>Felhasználónév</label>
-                        <input type="text" id="login-user" class="form-control" required placeholder="Felhasználónév">
+                        <input type="text" id="login-user" class="form-control" required placeholder="Felhasználónév" autocomplete="username">
                     </div>
                     <div class="form-group">
                         <label>Jelszó</label>
-                        <input type="password" id="login-pass" class="form-control" required placeholder="••••••••">
+                        <div class="password-wrapper">
+                            <input type="password" id="login-pass" class="form-control" required placeholder="••••••••" autocomplete="current-password">
+                            <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('login-pass', this)" title="Jelszó megjelenítése">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
                     </div>
                     <label class="checkbox-group">
                         <input type="checkbox" id="login-remember" checked>
@@ -496,11 +473,16 @@
                 <form id="register-form" style="display: none;" onsubmit="handleRegister(event)">
                     <div class="form-group">
                         <label>Felhasználónév</label>
-                        <input type="text" id="reg-user" class="form-control" required minlength="3" placeholder="pl. NagyPéter">
+                        <input type="text" id="reg-user" class="form-control" required minlength="3" placeholder="pl. NagyPéter" autocomplete="username">
                     </div>
                     <div class="form-group">
                         <label>Jelszó</label>
-                        <input type="password" id="reg-pass" class="form-control" required minlength="4" placeholder="Legalább 4 karakter">
+                        <div class="password-wrapper">
+                            <input type="password" id="reg-pass" class="form-control" required minlength="4" placeholder="Legalább 4 karakter" autocomplete="new-password">
+                            <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('reg-pass', this)" title="Jelszó megjelenítése">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
                     </div>
                     <label class="checkbox-group">
                         <input type="checkbox" id="reg-remember" checked>
@@ -509,7 +491,7 @@
                     <button type="submit" class="btn btn-primary">Számlanyitás (0 Ft)</button>
                 </form>
                 <div id="db-status" style="font-size: 0.78rem; color: var(--muted); margin-top: 14px; text-align: center;">
-                    Kapcsolódás a rendszerhez...
+                    Kapcsolódás a valós idejű szerverhez...
                 </div>
             </div>
         </div>
@@ -532,15 +514,12 @@
                         <div style="font-size: 0.75rem; color: #a3a3a3;" id="header-role">Ügyfél</div>
                     </div>
                     <div class="balance-pill" id="header-balance">0 Ft</div>
-                    <button class="header-btn" onclick="syncFromCloud(true)">Frissítés</button>
                     <button class="header-btn" onclick="logout()">Kilépés</button>
                 </div>
             </div>
             <nav class="nav-tabs">
                 <div class="nav-container">
                     <button class="nav-btn active" onclick="openTab('tab-dashboard', this)">Áttekintés & Utalás</button>
-                    <button class="nav-btn" onclick="openTab('tab-loans', this)">Hitelközpont</button>
-                    <button class="nav-btn" onclick="openTab('tab-earn', this)">Pénzszerzés</button>
                     <button class="nav-btn" onclick="openTab('tab-leaderboard', this)">Toplista & Elszámolás</button>
                     <button class="nav-btn" onclick="openTab('tab-admins', this)">Adminisztráció</button>
                 </div>
@@ -551,139 +530,56 @@
             <!-- 1. FÜL: ÁTTEKINTÉS & UTALÁS -->
             <section id="tab-dashboard" class="tab-content active">
                 <div class="grid-2">
-                    <div>
-                        <div class="virtual-card">
-                            <div class="vc-top">
-                                <span style="font-weight: 700;">BEZZEG BANK SZÁMLA</span>
-                                <span class="badge badge-status">AKTÍV</span>
-                            </div>
-                            <div style="font-size: 0.78rem; color: #a3a3a3; text-transform: uppercase; letter-spacing: 0.5px;">Elérhető egyenleg</div>
-                            <div class="vc-balance" id="card-balance">0 Ft</div>
-                            <div class="vc-details">
-                                <div>
-                                    <div style="font-size: 0.68rem; color: #737373;">SZÁMLATULAJDONOS</div>
-                                    <div id="card-owner" style="font-weight: 600;">-</div>
-                                </div>
-                                <div>
-                                    <div style="font-size: 0.68rem; color: #737373;">SZÁMLASZÁM</div>
-                                    <div id="card-iban" style="font-family: monospace;">BZ00-0000-0000</div>
-                                </div>
-                            </div>
+                    <div class="virtual-card">
+                        <div class="vc-top">
+                            <span style="font-weight: 700;">BEZZEG BANK SZÁMLA</span>
+                            <span class="badge badge-status">ÉLŐ KAPCSOLAT</span>
                         </div>
-
-                        <div class="card">
-                            <div class="card-header">
-                                <h2 class="card-title">Átutalás indítása</h2>
+                        <div style="font-size: 0.78rem; color: #a3a3a3; text-transform: uppercase; letter-spacing: 0.5px;">Elérhető egyenleg</div>
+                        <div class="vc-balance" id="card-balance">0 Ft</div>
+                        <div class="vc-details">
+                            <div>
+                                <div style="font-size: 0.68rem; color: #737373;">SZÁMLATULAJDONOS</div>
+                                <div id="card-owner" style="font-weight: 600;">-</div>
                             </div>
-                            <form onsubmit="handleTransfer(event)">
-                                <div class="form-group">
-                                    <label>Címzett</label>
-                                    <select id="tx-recipient" class="form-control" required>
-                                        <option value="">Válassz címzettet...</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label>Összeg (Ft)</label>
-                                    <input type="number" id="tx-amount" class="form-control" min="1" required placeholder="pl. 5000">
-                                </div>
-                                <div class="form-group">
-                                    <label>Közlemény</label>
-                                    <input type="text" id="tx-message" class="form-control" maxlength="120" required placeholder="pl. Kellékbeszerzés / Jelenet díjazás">
-                                </div>
-                                <button type="submit" class="btn btn-primary">Utalás végrehajtása</button>
-                            </form>
+                            <div>
+                                <div style="font-size: 0.68rem; color: #737373;">SZÁMLASZÁM</div>
+                                <div id="card-iban" style="font-family: monospace;">BZ00-0000-0000</div>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="card">
+                    <div class="card" style="margin-bottom: 0;">
                         <div class="card-header">
-                            <h2 class="card-title">Tranzakciós napló</h2>
+                            <h2 class="card-title">Átutalás indítása</h2>
                         </div>
-                        <div id="tx-history-list" style="max-height: 550px; overflow-y: auto;"></div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 2. FÜL: HITELKÖZPONT -->
-            <section id="tab-loans" class="tab-content">
-                <div class="grid-2">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2 class="card-title">Hiteligénylés</h2>
-                        </div>
-                        <p style="font-size: 0.9rem; color: var(--mid-gray); margin-bottom: 18px;">
-                            A Bezzeg Bank <b>10%-os kezelési költséggel</b> biztosít előleget. A fennálló hiteltartozás a végső elszámolásnál levonásra kerül az egyenlegből.
-                        </p>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                            <button class="btn btn-outline" onclick="takeLoan(1000)">+ 1 000 Ft (Vissza: 1 100 Ft)</button>
-                            <button class="btn btn-outline" onclick="takeLoan(5000)">+ 5 000 Ft (Vissza: 5 500 Ft)</button>
-                            <button class="btn btn-outline" onclick="takeLoan(10000)">+ 10 000 Ft (Vissza: 11 000 Ft)</button>
-                            <button class="btn btn-outline" onclick="takeLoan(25000)">+ 25 000 Ft (Vissza: 27 500 Ft)</button>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-header">
-                            <h2 class="card-title">Aktuális hiteltartozás</h2>
-                        </div>
-                        <div style="font-size: 0.85rem; color: var(--muted); text-transform: uppercase;">Fennálló tartozás (kamatokkal):</div>
-                        <div style="font-size: 2.2rem; font-weight: 800; color: var(--black); margin: 10px 0 20px; font-variant-numeric: tabular-nums;" id="loan-debt-display">0 Ft</div>
-                        
-                        <form onsubmit="repayLoan(event)">
+                        <form onsubmit="handleTransfer(event)">
                             <div class="form-group">
-                                <label>Törleszteni kívánt összeg (Ft)</label>
-                                <input type="number" id="repay-amount" class="form-control" min="1" required placeholder="Összeg megadása...">
+                                <label>Címzett</label>
+                                <select id="tx-recipient" class="form-control" required>
+                                    <option value="">Válassz címzettet...</option>
+                                </select>
                             </div>
-                            <button type="submit" class="btn btn-primary">Hitel törlesztése</button>
+                            <div class="form-group">
+                                <label>Összeg (Ft)</label>
+                                <input type="number" id="tx-amount" class="form-control" min="1" required placeholder="pl. 5000">
+                            </div>
+                            <div class="form-group">
+                                <label>Közlemény / Üzenet</label>
+                                <input type="text" id="tx-message" class="form-control" maxlength="120" required placeholder="pl. Kellékbeszerzés / Jelenet díjazás">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Utalás végrehajtása</button>
                         </form>
                     </div>
                 </div>
             </section>
 
-            <!-- 3. FÜL: PÉNZSZERZÉS -->
-            <section id="tab-earn" class="tab-content">
-                <div class="grid-3">
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">Stáb Jelenléti Bónusz</h3>
-                        </div>
-                        <p style="font-size: 0.88rem; color: var(--mid-gray); margin-bottom: 18px;">
-                            Óránként egy alkalommal igényelhető rendszeres támogatás.
-                        </p>
-                        <button class="btn btn-primary" onclick="claimBonus()">+ 500 Ft Igénylése</button>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">Adatblokk Hitelesítés</h3>
-                        </div>
-                        <p style="font-size: 0.88rem; color: var(--mid-gray); margin-bottom: 18px;">
-                            Manuális hitelesítési feladat kisebb jóváírásokért.
-                        </p>
-                        <button class="btn btn-outline" style="width: 100%;" onclick="mineCoin()">Hitelesítés (+50 Ft)</button>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">Kockázati Befektetés</h3>
-                        </div>
-                        <p style="font-size: 0.88rem; color: var(--mid-gray); margin-bottom: 14px;">
-                            50% esély a feltett tét megduplázására.
-                        </p>
-                        <div style="display: flex; gap: 8px;">
-                            <input type="number" id="bet-amount" class="form-control" min="100" value="500">
-                            <button class="btn btn-solid" onclick="playStockMarket()">Befektet</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 4. FÜL: TOPLISTA & ELSZÁMOLÁS -->
+            <!-- 2. FÜL: TOPLISTA & ELSZÁMOLÁS -->
             <section id="tab-leaderboard" class="tab-content">
                 <div class="card">
                     <div class="card-header">
                         <h2 class="card-title">Vagyoni Toplista & Elszámolási Táblázat</h2>
-                        <span style="font-size: 0.82rem; color: var(--muted);">Nettó elszámolandó = Egyenleg − Hitel</span>
+                        <span style="font-size: 0.82rem; color: var(--muted);">Napi belépési jutalom: +500 Ft / nap</span>
                     </div>
                     <div style="overflow-x: auto;">
                         <table>
@@ -693,8 +589,6 @@
                                     <th>Név</th>
                                     <th>Státusz</th>
                                     <th>Számlaegyenleg</th>
-                                    <th>Hitel tartozás</th>
-                                    <th>Nettó elszámolandó</th>
                                 </tr>
                             </thead>
                             <tbody id="leaderboard-body"></tbody>
@@ -703,7 +597,7 @@
                 </div>
             </section>
 
-            <!-- 5. FÜL: ADMINISZTRÁCIÓ -->
+            <!-- 3. FÜL: ADMINISZTRÁCIÓ -->
             <section id="tab-admins" class="tab-content">
                 <div class="card">
                     <div class="card-header">
@@ -730,10 +624,6 @@
                             <label>Összeg (+ / - Ft)</label>
                             <input type="number" id="admin-amount" class="form-control" required placeholder="pl. 10000 vagy -2000">
                         </div>
-                        <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 180px;">
-                            <label>Közlemény</label>
-                            <input type="text" id="admin-reason" class="form-control" placeholder="pl. Kezdő keret kiosztása">
-                        </div>
                         <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 150px;">
                             <label>Jogosultság</label>
                             <select id="admin-role-select" class="form-control">
@@ -757,83 +647,98 @@
     <div id="toast">Értesítés</div>
 
     <script>
-        const BIN_ID = "6b1da4e19ae09061bbaa6478";
-        const API_KEY = "$2a$10$XlZvBjXC4VFaS6/yKDLLh.loULmAmPaegdr70E7wktM6rfVcz64Hy";
+        const SUPABASE_URL = "https://ufvmzgiegwmuzdrdnjaj.supabase.co";
+        const SUPABASE_KEY = "sb_publishable__7QzPLZiGHzqYYy2PAjXSg_4tgR3rrP";
 
-        const API_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
-        const SESSION_KEY = 'bezzeg_bank_jsonbin_user';
-        
+        const NAPI_JUTALOM = 500;
+        const SESSION_KEY = 'bezzeg_bank_supabase_user';
+
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
         let currentUser = null;
-        let db = { users: {}, transactions: [] };
-        let isSyncing = false;
+        let usersCache = {};
 
         function showToast(msg) {
             const toast = document.getElementById('toast');
             toast.textContent = msg;
             toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3500);
+            setTimeout(() => toast.classList.remove('show'), 4500);
         }
 
         function formatMoney(num) {
             return Number(num).toLocaleString('hu-HU') + ' Ft';
         }
 
-        // --- ADATBÁZIS OLVASÁSA ÉS MENTÉSE (JSONBin) ---
-        async function syncFromCloud(manual = false) {
-            if (isSyncing) return;
-            isSyncing = true;
-            try {
-                const res = await fetch(`${API_URL}/latest`, {
-                    headers: { 'X-Master-Key': API_KEY }
-                });
-                if (!res.ok) throw new Error("Hálózati hiba");
-                const json = await res.json();
-                
-                if (!json.record || !json.record.users) {
-                    db = {
-                        users: {
-                            "admin": {
-                                username: "admin",
-                                password: "123" === "admin123" ? "123" : "admin123",
-                                balance: 0,
-                                debt: 0,
-                                role: "admin",
-                                iban: "BZ01-0000-0001",
-                                lastBonus: 0
-                            }
-                        },
-                        transactions: []
-                    };
-                    await saveToCloud();
-                } else {
-                    db = json.record;
-                    if (!db.transactions) db.transactions = [];
-                }
+        function getTodayStr() {
+            return new Date().toLocaleDateString('hu-HU');
+        }
 
-                document.getElementById('db-status').textContent = 'Kapcsolódva a szerverhez';
-                if (currentUser && db.users[currentUser]) renderAll();
-                if (manual) showToast('Adatok frissítve.');
-            } catch (err) {
-                console.error(err);
-                document.getElementById('db-status').textContent = 'Hiba a szerverkapcsolatban.';
-            } finally {
-                isSyncing = false;
+        // --- JELSZÓ MEGJELENÍTÉS (SZEM IKON) ---
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+            } else {
+                input.type = 'password';
+                btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
             }
         }
 
-        async function saveToCloud() {
-            try {
-                await fetch(API_URL, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-Master-Key': API_KEY
-                    },
-                    body: JSON.stringify(db)
-                });
-                if (currentUser) renderAll();
-            } catch (err) {
-                showToast('Hiba történt a mentés során.');
+        // --- VALÓS IDEJŰ ADATBÁZIS SZINKRON ---
+        async function loadAllUsers() {
+            const { data, error } = await supabaseClient.from('bezzeg_users').select('*');
+            if (error) {
+                console.error(error);
+                document.getElementById('db-status').textContent = 'Hiba a szerverkapcsolatban.';
+                return false;
+            }
+            usersCache = {};
+            data.forEach(u => { usersCache[u.username] = u; });
+            document.getElementById('db-status').textContent = 'Valós idejű kapcsolat aktív';
+            if (currentUser && usersCache[currentUser]) renderAll();
+            return true;
+        }
+
+        function subscribeRealtime() {
+            supabaseClient
+                .channel('bezzeg_realtime')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'bezzeg_users' }, (payload) => {
+                    if (payload.eventType === 'DELETE') {
+                        delete usersCache[payload.old.username];
+                    } else {
+                        const updated = payload.new;
+                        if (currentUser && updated.username === currentUser && usersCache[currentUser]) {
+                            const diff = updated.balance - usersCache[currentUser].balance;
+                            if (diff > 0) {
+                                showToast(`Jóváírás érkezett a számládra: +${formatMoney(diff)}`);
+                            }
+                        }
+                        usersCache[updated.username] = updated;
+                    }
+                    if (currentUser) renderAll();
+                })
+                .subscribe();
+        }
+
+        // --- AUTOMATIKUS NAPI BELÉPÉSI JUTALOM ---
+        async function checkAndGrantDailyReward(username) {
+            const user = usersCache[username];
+            if (!user) return;
+            const today = getTodayStr();
+
+            if (user.last_daily_date !== today) {
+                const newBalance = Number(user.balance) + NAPI_JUTALOM;
+                const { error } = await supabaseClient
+                    .from('bezzeg_users')
+                    .update({ balance: newBalance, last_daily_date: today })
+                    .eq('username', username);
+
+                if (!error) {
+                    user.balance = newBalance;
+                    user.last_daily_date = today;
+                    showToast(`Napi belépési jutalom jóváírva: +${formatMoney(NAPI_JUTALOM)}`);
+                    renderAll();
+                }
             }
         }
 
@@ -847,13 +752,19 @@
 
         async function handleLogin(e) {
             e.preventDefault();
-            await syncFromCloud();
             const u = document.getElementById('login-user').value.trim();
             const p = document.getElementById('login-pass').value;
             const rem = document.getElementById('login-remember').checked;
 
-            if (db.users[u] && db.users[u].password === p) {
-                loginSuccess(u, rem);
+            const { data, error } = await supabaseClient
+                .from('bezzeg_users')
+                .select('*')
+                .eq('username', u)
+                .single();
+
+            if (!error && data && data.password === p) {
+                usersCache[u] = data;
+                await loginSuccess(u, rem, false);
             } else {
                 showToast('Hibás felhasználónév vagy jelszó.');
             }
@@ -861,48 +772,55 @@
 
         async function handleRegister(e) {
             e.preventDefault();
-            await syncFromCloud();
             const u = document.getElementById('reg-user').value.trim();
             const p = document.getElementById('reg-pass').value;
             const rem = document.getElementById('reg-remember').checked;
 
-            if (db.users[u]) {
+            const { data: existing } = await supabaseClient
+                .from('bezzeg_users')
+                .select('username')
+                .eq('username', u)
+                .maybeSingle();
+
+            if (existing) {
                 return showToast('Ez a felhasználónév már foglalt.');
             }
 
             const randomIban = `BZ01-${Math.floor(1000+Math.random()*9000)}-${Math.floor(1000+Math.random()*9000)}`;
-            db.users[u] = {
+            const newUser = {
                 username: u,
                 password: p,
                 balance: 0,
-                debt: 0,
                 role: 'user',
                 iban: randomIban,
-                lastBonus: 0
+                last_daily_date: getTodayStr()
             };
 
-            db.transactions.unshift({
-                from: 'Bezzeg Bank',
-                to: u,
-                amount: 0,
-                message: 'Új számla megnyitva (0 Ft kezdőegyenleg)',
-                date: new Date().toLocaleString('hu-HU')
-            });
+            const { error } = await supabaseClient.from('bezzeg_users').insert([newUser]);
+            if (error) {
+                return showToast('Hiba történt a regisztráció során.');
+            }
 
-            await saveToCloud();
-            loginSuccess(u, rem);
+            usersCache[u] = newUser;
+            await loginSuccess(u, rem, true);
             showToast('Sikeres regisztráció. Kezdőegyenleg: 0 Ft.');
         }
 
-        function loginSuccess(username, remember) {
+        async function loginSuccess(username, remember, isNewReg = false) {
             currentUser = username;
             if (remember) {
                 localStorage.setItem(SESSION_KEY, username);
+                sessionStorage.removeItem(SESSION_KEY);
             } else {
                 sessionStorage.setItem(SESSION_KEY, username);
+                localStorage.removeItem(SESSION_KEY);
             }
             document.getElementById('auth-screen').style.display = 'none';
             document.getElementById('app-screen').style.display = 'flex';
+
+            if (!isNewReg) {
+                await checkAndGrantDailyReward(username);
+            }
             renderAll();
         }
 
@@ -912,6 +830,7 @@
             sessionStorage.removeItem(SESSION_KEY);
             document.getElementById('app-screen').style.display = 'none';
             document.getElementById('auth-screen').style.display = 'flex';
+            switchAuthTab('login');
         }
 
         // --- NAVIGÁCIÓ ---
@@ -925,156 +844,66 @@
         // --- ÁTUTALÁS ---
         async function handleTransfer(e) {
             e.preventDefault();
-            await syncFromCloud();
             const to = document.getElementById('tx-recipient').value;
             const amount = parseInt(document.getElementById('tx-amount').value);
             const msg = document.getElementById('tx-message').value.trim();
-            const sender = db.users[currentUser];
-            const receiver = db.users[to];
 
-            if (!receiver) return showToast('Válassz érvényes címzettet.');
-            if (to === currentUser) return showToast('Saját magadnak nem utalhatsz.');
-            if (amount <= 0 || sender.balance < amount) return showToast('Nincs elegendő fedezet a számládon.');
+            if (!to || to === currentUser) return showToast('Válassz érvényes címzettet.');
+            if (isNaN(amount) || amount <= 0) return showToast('Érvénytelen összeg.');
 
-            sender.balance -= amount;
-            receiver.balance += amount;
-            db.transactions.unshift({
-                from: currentUser,
-                to: to,
-                amount: amount,
-                message: msg,
-                date: new Date().toLocaleString('hu-HU')
-            });
+            const { data: freshUsers, error } = await supabaseClient
+                .from('bezzeg_users')
+                .select('*')
+                .in('username', [currentUser, to]);
+
+            if (error || freshUsers.length < 2) return showToast('Hiba a címzett lekérésekor.');
+
+            const sender = freshUsers.find(u => u.username === currentUser);
+            const receiver = freshUsers.find(u => u.username === to);
+
+            if (Number(sender.balance) < amount) {
+                return showToast('Nincs elegendő fedezet a számládon.');
+            }
+
+            const newSenderBal = Number(sender.balance) - amount;
+            const newReceiverBal = Number(receiver.balance) + amount;
+
+            await supabaseClient.from('bezzeg_users').update({ balance: newSenderBal }).eq('username', currentUser);
+            await supabaseClient.from('bezzeg_users').update({ balance: newReceiverBal }).eq('username', to);
 
             e.target.reset();
-            await saveToCloud();
-            showToast(`Átutalva: ${formatMoney(amount)} (${to})`);
-        }
-
-        // --- HITELEK ---
-        async function takeLoan(amount) {
-            await syncFromCloud();
-            const user = db.users[currentUser];
-            if (user.debt + amount > 100000) {
-                return showToast('Elérted a maximális 100 000 Ft hitelkeretet.');
-            }
-            const totalRepay = Math.round(amount * 1.10);
-            user.balance += amount;
-            user.debt += totalRepay;
-            db.transactions.unshift({
-                from: 'Bezzeg Bank Hitelosztály',
-                to: currentUser,
-                amount: amount,
-                message: `Hitel folyósítás (visszafizetendő: ${formatMoney(totalRepay)})`,
-                date: new Date().toLocaleString('hu-HU')
-            });
-            await saveToCloud();
-            showToast(`${formatMoney(amount)} hitel jóváírva.`);
-        }
-
-        async function repayLoan(e) {
-            e.preventDefault();
-            await syncFromCloud();
-            const user = db.users[currentUser];
-            let amount = parseInt(document.getElementById('repay-amount').value);
-            if (user.debt <= 0) return showToast('Nincs fennálló hiteltartozásod.');
-            if (amount > user.debt) amount = user.debt;
-            if (user.balance < amount) return showToast('Nincs elég egyenleged a törlesztéshez.');
-
-            user.balance -= amount;
-            user.debt -= amount;
-            db.transactions.unshift({
-                from: currentUser,
-                to: 'Bezzeg Bank Hitelosztály',
-                amount: amount,
-                message: 'Hiteltörlesztés',
-                date: new Date().toLocaleString('hu-HU')
-            });
-            e.target.reset();
-            await saveToCloud();
-            showToast(`Törlesztve: ${formatMoney(amount)}`);
-        }
-
-        // --- PÉNZSZERZÉS ---
-        async function claimBonus() {
-            await syncFromCloud();
-            const user = db.users[currentUser];
-            const now = Date.now();
-            const cooldown = 3600000;
-            if (now - (user.lastBonus || 0) < cooldown) {
-                const minsLeft = Math.ceil((cooldown - (now - user.lastBonus)) / 60000);
-                return showToast(`Még ${minsLeft} percet kell várnod a következő bónuszig.`);
-            }
-            user.lastBonus = now;
-            user.balance += 500;
-            db.transactions.unshift({
-                from: 'Bezzeg Stúdió Támogatás',
-                to: currentUser,
-                amount: 500,
-                message: 'Stáb jelenléti bónusz',
-                date: new Date().toLocaleString('hu-HU')
-            });
-            await saveToCloud();
-            showToast('+500 Ft jóváírva.');
-        }
-
-        async function mineCoin() {
-            await syncFromCloud();
-            db.users[currentUser].balance += 50;
-            await saveToCloud();
-            showToast('Hitelesítve: +50 Ft');
-        }
-
-        async function playStockMarket() {
-            await syncFromCloud();
-            const user = db.users[currentUser];
-            const bet = parseInt(document.getElementById('bet-amount').value);
-            if (isNaN(bet) || bet < 100) return showToast('Minimum tét: 100 Ft');
-            if (user.balance < bet) return showToast('Nincs elég pénzed a számládon.');
-
-            if (Math.random() >= 0.5) {
-                user.balance += bet;
-                showToast(`Nyereség: +${formatMoney(bet)}`);
-            } else {
-                user.balance -= bet;
-                showToast(`Veszteség: -${formatMoney(bet)}`);
-            }
-            await saveToCloud();
+            showToast(`Átutalva: ${formatMoney(amount)} (${to}) — „${msg}”`);
         }
 
         // --- ADMIN FUNKCIÓK ---
         async function adminModifyBalance(e) {
             e.preventDefault();
-            await syncFromCloud();
-            if (db.users[currentUser].role !== 'admin') return;
+            if (usersCache[currentUser].role !== 'admin') return;
 
             const target = document.getElementById('admin-target-user').value;
             const amount = parseInt(document.getElementById('admin-amount').value);
-            const reason = document.getElementById('admin-reason').value.trim() || 'Jegybanki kezdőösszeg / módosítás';
             const roleChange = document.getElementById('admin-role-select').value;
 
-            const targetData = db.users[target];
+            const { data: targetData } = await supabaseClient
+                .from('bezzeg_users')
+                .select('*')
+                .eq('username', target)
+                .single();
+
             if (!targetData) return;
 
-            targetData.balance += amount;
-            if (roleChange !== 'keep') targetData.role = roleChange;
+            const updates = { balance: Number(targetData.balance) + amount };
+            if (roleChange !== 'keep') updates.role = roleChange;
 
-            db.transactions.unshift({
-                from: `Admin (${currentUser})`,
-                to: target,
-                amount: amount,
-                message: reason,
-                date: new Date().toLocaleString('hu-HU')
-            });
+            await supabaseClient.from('bezzeg_users').update(updates).eq('username', target);
 
             e.target.reset();
-            await saveToCloud();
-            showToast(`${target} egyenlege módosítva (${formatMoney(amount)}).`);
+            showToast(`${target} adatai frissítve (${formatMoney(amount)}).`);
         }
 
         // --- MEGJELENÍTÉS ---
         function renderAll() {
-            const user = db.users[currentUser];
+            const user = usersCache[currentUser];
             if (!user) return;
 
             document.getElementById('header-username').textContent = user.username;
@@ -1083,9 +912,8 @@
             document.getElementById('card-balance').textContent = formatMoney(user.balance);
             document.getElementById('card-owner').textContent = user.username.toUpperCase();
             document.getElementById('card-iban').textContent = user.iban;
-            document.getElementById('loan-debt-display').textContent = formatMoney(user.debt);
 
-            const userNames = Object.keys(db.users).sort();
+            const userNames = Object.keys(usersCache).sort();
             const recipientSelect = document.getElementById('tx-recipient');
             const currentSelected = recipientSelect.value;
             recipientSelect.innerHTML = '<option value="">Válassz címzettet...</option>' + 
@@ -1096,44 +924,24 @@
             const adminSelect = document.getElementById('admin-target-user');
             const currentAdminTarget = adminSelect.value;
             adminSelect.innerHTML = userNames
-                .map(u => `<option value="${u}">${u} (Jelenleg: ${formatMoney(db.users[u].balance)})</option>`).join('');
-            if (currentAdminTarget && db.users[currentAdminTarget]) adminSelect.value = currentAdminTarget;
-
-            // Tranzakciók
-            document.getElementById('tx-history-list').innerHTML = db.transactions.slice(0, 40).map(tx => {
-                const isIncoming = tx.to === currentUser;
-                const isOutgoing = tx.from === currentUser;
-                const cls = isIncoming ? 'tx-in' : (isOutgoing ? 'tx-out' : '');
-                const sign = isIncoming ? '+' : (isOutgoing ? '-' : '');
-                return `
-                    <div class="tx-item">
-                        <div>
-                            <div style="font-weight: 600;">${tx.from} &rarr; ${tx.to}</div>
-                            <div style="font-size: 0.8rem; color: var(--muted);">„${tx.message}” • ${tx.date}</div>
-                        </div>
-                        <div class="${cls}" style="white-space: nowrap; font-variant-numeric: tabular-nums;">${sign}${formatMoney(tx.amount)}</div>
-                    </div>
-                `;
-            }).join('') || '<p style="color:var(--muted)">Még nincs rögzített tranzakció.</p>';
+                .map(u => `<option value="${u}">${u} (Jelenleg: ${formatMoney(usersCache[u].balance)})</option>`).join('');
+            if (currentAdminTarget && usersCache[currentAdminTarget]) adminSelect.value = currentAdminTarget;
 
             // Toplista & Elszámolás
-            const sortedUsers = Object.values(db.users).sort((a, b) => (b.balance - b.debt) - (a.balance - a.debt));
+            const sortedUsers = Object.values(usersCache).sort((a, b) => Number(b.balance) - Number(a.balance));
             document.getElementById('leaderboard-body').innerHTML = sortedUsers.map((u, idx) => {
-                const netWorth = u.balance - u.debt;
                 return `
                     <tr>
                         <td style="font-weight: 700;">${idx + 1}.</td>
                         <td style="font-weight: 600;">${u.username}</td>
                         <td><span class="badge ${u.role === 'admin' ? 'badge-admin' : 'badge-user'}">${u.role === 'admin' ? 'Admin' : 'Ügyfél'}</span></td>
-                        <td style="font-variant-numeric: tabular-nums;">${formatMoney(u.balance)}</td>
-                        <td style="font-variant-numeric: tabular-nums; color: ${u.debt > 0 ? 'var(--black)' : 'var(--muted)'};">${formatMoney(u.debt)}</td>
-                        <td style="font-weight: 800; font-variant-numeric: tabular-nums;">${formatMoney(netWorth)}</td>
+                        <td style="font-weight: 800; font-variant-numeric: tabular-nums;">${formatMoney(u.balance)}</td>
                     </tr>
                 `;
             }).join('');
 
             // Adminok fül
-            const admins = Object.values(db.users).filter(u => u.role === 'admin');
+            const admins = Object.values(usersCache).filter(u => u.role === 'admin');
             document.getElementById('admin-list-container').innerHTML = admins.map(a => `
                 <div style="border: 1px solid var(--border); padding: 16px; border-radius: 4px; background: var(--light-bg);">
                     <div style="font-weight: 700; font-size: 1rem;">${a.username}</div>
@@ -1146,14 +954,15 @@
         }
 
         window.onload = async () => {
-            await syncFromCloud();
-            const savedUser = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
-            if (savedUser && db.users[savedUser]) {
-                loginSuccess(savedUser, !!localStorage.getItem(SESSION_KEY));
+            switchAuthTab('login');
+            const ok = await loadAllUsers();
+            if (ok) {
+                subscribeRealtime();
+                const savedUser = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+                if (savedUser && usersCache[savedUser]) {
+                    await loginSuccess(savedUser, !!localStorage.getItem(SESSION_KEY), false);
+                }
             }
-            setInterval(() => {
-                if (currentUser) syncFromCloud(false);
-            }, 15000);
         };
     </script>
 </body>
