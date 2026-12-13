@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bezzeg Bank | Bezzeg Stúdió – Pénzügyi felület</title>
-    <script src="https://unpkg.com/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
     <style>
         :root {
             --black: #0a0a0a;
@@ -491,7 +490,7 @@
                     <button type="submit" class="btn btn-primary">Számlanyitás (0 Ft)</button>
                 </form>
                 <div id="db-status" style="font-size: 0.78rem; color: var(--muted); margin-top: 14px; text-align: center;">
-                    Kapcsolódás a valós idejű szerverhez...
+                    Kapcsolódás a szerverhez...
                 </div>
             </div>
         </div>
@@ -649,13 +648,20 @@
     <script>
         const SUPABASE_URL = "https://ufvmzgiegwmuzdrdnjaj.supabase.co";
         const SUPABASE_KEY = "sb_publishable__7QzPLZiGHzqYYy2PAjXSg_4tgR3rrP";
+        const REST_ENDPOINT = `${SUPABASE_URL}/rest/v1/bezzeg_users`;
 
         const NAPI_JUTALOM = 500;
         const SESSION_KEY = 'bezzeg_bank_supabase_user';
 
-        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
         let currentUser = null;
         let usersCache = {};
+
+        const apiHeaders = {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=representation'
+        };
 
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -684,40 +690,46 @@
             }
         }
 
-        // --- VALÓS IDEJŰ ADATBÁZIS SZINKRON ---
-        async function loadAllUsers() {
-            const { data, error } = await supabaseClient.from('bezzeg_users').select('*');
-            if (error) {
-                console.error(error);
-                document.getElementById('db-status').textContent = 'Hiba a szerverkapcsolatban.';
+        // --- KÖZVETLEN ADATBÁZIS KOMMUNIKÁCIÓ ---
+        async function loadAllUsers(silent = false) {
+            try {
+                const res = await fetch(`${REST_ENDPOINT}?select=*`, {
+                    method: 'GET',
+                    headers: apiHeaders
+                });
+
+                if (!res.ok) {
+                    const errText = await res.text();
+                    console.error("Supabase hiba:", res.status, errText);
+                    if (!silent) {
+                        document.getElementById('db-status').textContent = `Szerver hiba (${res.status}): Ellenőrizd az SQL táblát!`;
+                    }
+                    return false;
+                }
+
+                const data = await res.json();
+                const oldBal = (currentUser && usersCache[currentUser]) ? Number(usersCache[currentUser].balance) : null;
+
+                usersCache = {};
+                data.forEach(u => { usersCache[u.username] = u; });
+
+                if (currentUser && usersCache[currentUser] && oldBal !== null) {
+                    const newBal = Number(usersCache[currentUser].balance);
+                    if (newBal > oldBal) {
+                        showToast(`Jóváírás érkezett a számládra: +${formatMoney(newBal - oldBal)}`);
+                    }
+                }
+
+                document.getElementById('db-status').textContent = 'Kapcsolódva a szerverhez';
+                if (currentUser && usersCache[currentUser]) renderAll();
+                return true;
+            } catch (err) {
+                console.error("Hálózati hiba:", err);
+                if (!silent) {
+                    document.getElementById('db-status').textContent = 'Hálózati hiba a kapcsolódáskor.';
+                }
                 return false;
             }
-            usersCache = {};
-            data.forEach(u => { usersCache[u.username] = u; });
-            document.getElementById('db-status').textContent = 'Valós idejű kapcsolat aktív';
-            if (currentUser && usersCache[currentUser]) renderAll();
-            return true;
-        }
-
-        function subscribeRealtime() {
-            supabaseClient
-                .channel('bezzeg_realtime')
-                .on('postgres_changes', { event: '*', schema: 'public', table: 'bezzeg_users' }, (payload) => {
-                    if (payload.eventType === 'DELETE') {
-                        delete usersCache[payload.old.username];
-                    } else {
-                        const updated = payload.new;
-                        if (currentUser && updated.username === currentUser && usersCache[currentUser]) {
-                            const diff = updated.balance - usersCache[currentUser].balance;
-                            if (diff > 0) {
-                                showToast(`Jóváírás érkezett a számládra: +${formatMoney(diff)}`);
-                            }
-                        }
-                        usersCache[updated.username] = updated;
-                    }
-                    if (currentUser) renderAll();
-                })
-                .subscribe();
         }
 
         // --- AUTOMATIKUS NAPI BELÉPÉSI JUTALOM ---
@@ -728,12 +740,13 @@
 
             if (user.last_daily_date !== today) {
                 const newBalance = Number(user.balance) + NAPI_JUTALOM;
-                const { error } = await supabaseClient
-                    .from('bezzeg_users')
-                    .update({ balance: newBalance, last_daily_date: today })
-                    .eq('username', username);
+                const res = await fetch(`${REST_ENDPOINT}?username=eq.${encodeURIComponent(username)}`, {
+                    method: 'PATCH',
+                    headers: apiHeaders,
+                    body: JSON.stringify({ balance: newBalance, last_daily_date: today })
+                });
 
-                if (!error) {
+                if (res.ok) {
                     user.balance = newBalance;
                     user.last_daily_date = today;
                     showToast(`Napi belépési jutalom jóváírva: +${formatMoney(NAPI_JUTALOM)}`);
@@ -756,14 +769,10 @@
             const p = document.getElementById('login-pass').value;
             const rem = document.getElementById('login-remember').checked;
 
-            const { data, error } = await supabaseClient
-                .from('bezzeg_users')
-                .select('*')
-                .eq('username', u)
-                .single();
+            const ok = await loadAllUsers();
+            if (!ok) return showToast('Nem sikerült elérni az adatbázist.');
 
-            if (!error && data && data.password === p) {
-                usersCache[u] = data;
+            if (usersCache[u] && usersCache[u].password === p) {
                 await loginSuccess(u, rem, false);
             } else {
                 showToast('Hibás felhasználónév vagy jelszó.');
@@ -776,13 +785,10 @@
             const p = document.getElementById('reg-pass').value;
             const rem = document.getElementById('reg-remember').checked;
 
-            const { data: existing } = await supabaseClient
-                .from('bezzeg_users')
-                .select('username')
-                .eq('username', u)
-                .maybeSingle();
+            const ok = await loadAllUsers();
+            if (!ok) return showToast('Nem sikerült elérni az adatbázist.');
 
-            if (existing) {
+            if (usersCache[u]) {
                 return showToast('Ez a felhasználónév már foglalt.');
             }
 
@@ -796,9 +802,16 @@
                 last_daily_date: getTodayStr()
             };
 
-            const { error } = await supabaseClient.from('bezzeg_users').insert([newUser]);
-            if (error) {
-                return showToast('Hiba történt a regisztráció során.');
+            const res = await fetch(REST_ENDPOINT, {
+                method: 'POST',
+                headers: apiHeaders,
+                body: JSON.stringify(newUser)
+            });
+
+            if (!res.ok) {
+                const errDetail = await res.text();
+                console.error("Regisztrációs hiba:", errDetail);
+                return showToast(`Regisztrációs hiba (${res.status}).`);
             }
 
             usersCache[u] = newUser;
@@ -851,16 +864,11 @@
             if (!to || to === currentUser) return showToast('Válassz érvényes címzettet.');
             if (isNaN(amount) || amount <= 0) return showToast('Érvénytelen összeg.');
 
-            const { data: freshUsers, error } = await supabaseClient
-                .from('bezzeg_users')
-                .select('*')
-                .in('username', [currentUser, to]);
+            await loadAllUsers(true);
+            const sender = usersCache[currentUser];
+            const receiver = usersCache[to];
 
-            if (error || freshUsers.length < 2) return showToast('Hiba a címzett lekérésekor.');
-
-            const sender = freshUsers.find(u => u.username === currentUser);
-            const receiver = freshUsers.find(u => u.username === to);
-
+            if (!sender || !receiver) return showToast('Hiba a címzett lekérésekor.');
             if (Number(sender.balance) < amount) {
                 return showToast('Nincs elegendő fedezet a számládon.');
             }
@@ -868,11 +876,25 @@
             const newSenderBal = Number(sender.balance) - amount;
             const newReceiverBal = Number(receiver.balance) + amount;
 
-            await supabaseClient.from('bezzeg_users').update({ balance: newSenderBal }).eq('username', currentUser);
-            await supabaseClient.from('bezzeg_users').update({ balance: newReceiverBal }).eq('username', to);
+            const r1 = await fetch(`${REST_ENDPOINT}?username=eq.${encodeURIComponent(currentUser)}`, {
+                method: 'PATCH',
+                headers: apiHeaders,
+                body: JSON.stringify({ balance: newSenderBal })
+            });
 
-            e.target.reset();
-            showToast(`Átutalva: ${formatMoney(amount)} (${to}) — „${msg}”`);
+            const r2 = await fetch(`${REST_ENDPOINT}?username=eq.${encodeURIComponent(to)}`, {
+                method: 'PATCH',
+                headers: apiHeaders,
+                body: JSON.stringify({ balance: newReceiverBal })
+            });
+
+            if (r1.ok && r2.ok) {
+                e.target.reset();
+                await loadAllUsers(true);
+                showToast(`Átutalva: ${formatMoney(amount)} (${to}) — „${msg}”`);
+            } else {
+                showToast('Hiba történt az utalás végrehajtásakor.');
+            }
         }
 
         // --- ADMIN FUNKCIÓK ---
@@ -884,21 +906,26 @@
             const amount = parseInt(document.getElementById('admin-amount').value);
             const roleChange = document.getElementById('admin-role-select').value;
 
-            const { data: targetData } = await supabaseClient
-                .from('bezzeg_users')
-                .select('*')
-                .eq('username', target)
-                .single();
-
+            await loadAllUsers(true);
+            const targetData = usersCache[target];
             if (!targetData) return;
 
             const updates = { balance: Number(targetData.balance) + amount };
             if (roleChange !== 'keep') updates.role = roleChange;
 
-            await supabaseClient.from('bezzeg_users').update(updates).eq('username', target);
+            const res = await fetch(`${REST_ENDPOINT}?username=eq.${encodeURIComponent(target)}`, {
+                method: 'PATCH',
+                headers: apiHeaders,
+                body: JSON.stringify(updates)
+            });
 
-            e.target.reset();
-            showToast(`${target} adatai frissítve (${formatMoney(amount)}).`);
+            if (res.ok) {
+                e.target.reset();
+                await loadAllUsers(true);
+                showToast(`${target} adatai frissítve (${formatMoney(amount)}).`);
+            } else {
+                showToast('Hiba a módosítás során.');
+            }
         }
 
         // --- MEGJELENÍTÉS ---
@@ -927,7 +954,6 @@
                 .map(u => `<option value="${u}">${u} (Jelenleg: ${formatMoney(usersCache[u].balance)})</option>`).join('');
             if (currentAdminTarget && usersCache[currentAdminTarget]) adminSelect.value = currentAdminTarget;
 
-            // Toplista & Elszámolás
             const sortedUsers = Object.values(usersCache).sort((a, b) => Number(b.balance) - Number(a.balance));
             document.getElementById('leaderboard-body').innerHTML = sortedUsers.map((u, idx) => {
                 return `
@@ -940,7 +966,6 @@
                 `;
             }).join('');
 
-            // Adminok fül
             const admins = Object.values(usersCache).filter(u => u.role === 'admin');
             document.getElementById('admin-list-container').innerHTML = admins.map(a => `
                 <div style="border: 1px solid var(--border); padding: 16px; border-radius: 4px; background: var(--light-bg);">
@@ -957,12 +982,14 @@
             switchAuthTab('login');
             const ok = await loadAllUsers();
             if (ok) {
-                subscribeRealtime();
                 const savedUser = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
                 if (savedUser && usersCache[savedUser]) {
                     await loginSuccess(savedUser, !!localStorage.getItem(SESSION_KEY), false);
                 }
             }
+            setInterval(() => {
+                if (currentUser) loadAllUsers(true);
+            }, 5000);
         };
     </script>
 </body>
