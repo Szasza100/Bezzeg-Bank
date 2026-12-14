@@ -13,6 +13,8 @@
             --border: #d4d4d4;
             --light-bg: #f5f5f5;
             --white: #ffffff;
+            --accent-green: #15803d;
+            --accent-red: #b91c1c;
         }
 
         * {
@@ -49,9 +51,9 @@
         }
 
         .auth-box {
-            background: rgba(255, 255, 255, 0.96);
+            background: rgba(255, 255, 255, 0.97);
             width: 100%;
-            max-width: 420px;
+            max-width: 460px;
             border: 1px solid var(--border);
             border-radius: 6px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
@@ -61,7 +63,7 @@
         .auth-header {
             background: var(--white);
             color: var(--black);
-            padding: 28px 24px 20px;
+            padding: 24px 24px 18px;
             text-align: center;
             border-bottom: 1px solid var(--border);
         }
@@ -89,13 +91,13 @@
 
         .auth-tab {
             flex: 1;
-            padding: 13px;
+            padding: 12px 6px;
             text-align: center;
             background: transparent;
             border: none;
             cursor: pointer;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.84rem;
             color: var(--muted);
             transition: 0.15s;
         }
@@ -106,13 +108,13 @@
             box-shadow: inset 0 -2px 0 var(--black);
         }
 
-        .auth-body { padding: 26px 24px; }
-        .form-group { margin-bottom: 16px; }
+        .auth-body { padding: 24px; }
+        .form-group { margin-bottom: 14px; }
         .form-group label {
             display: block;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
             color: var(--dark-gray);
             text-transform: uppercase;
             letter-spacing: 0.4px;
@@ -126,10 +128,10 @@
 
         .form-control {
             width: 100%;
-            padding: 10px 12px;
+            padding: 9px 12px;
             border: 1px solid var(--border);
             border-radius: 4px;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             background: var(--white);
             color: var(--black);
         }
@@ -156,8 +158,8 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            margin-bottom: 20px;
-            font-size: 0.88rem;
+            margin-bottom: 18px;
+            font-size: 0.86rem;
             color: var(--mid-gray);
             cursor: pointer;
         }
@@ -167,14 +169,18 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            padding: 10px 18px;
+            padding: 9px 16px;
             border: 1px solid var(--black);
             border-radius: 4px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             cursor: pointer;
             transition: all 0.15s;
+            background: var(--white);
+            color: var(--black);
         }
+
+        .btn:hover { background: var(--light-bg); }
 
         .btn-primary {
             background: var(--black);
@@ -186,12 +192,22 @@
         .btn-solid { background: var(--black); color: var(--white); }
         .btn-solid:hover { background: var(--mid-gray); border-color: var(--mid-gray); }
 
+        .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+        .verified-box {
+            margin-top: 16px;
+            padding: 16px;
+            border: 2px solid var(--black);
+            background: var(--light-bg);
+            border-radius: 4px;
+        }
+
         /* --- MAIN APP --- */
         #app-screen {
             display: none;
             flex-direction: column;
             min-height: 100vh;
-            background: rgba(245, 245, 245, 0.86);
+            background: rgba(245, 245, 245, 0.88);
             backdrop-filter: blur(2px);
         }
 
@@ -204,9 +220,9 @@
         }
 
         .top-bar {
-            max-width: 1160px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 16px 20px;
+            padding: 14px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -230,7 +246,7 @@
         }
 
         .brand-title h1 {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 700;
             letter-spacing: 0.5px;
             text-transform: uppercase;
@@ -242,15 +258,15 @@
             letter-spacing: 0.6px;
         }
 
-        .user-status { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .user-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .balance-pill {
             background: var(--dark-gray);
             border: 1px solid #404040;
             color: var(--white);
-            padding: 6px 14px;
+            padding: 6px 12px;
             border-radius: 4px;
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             font-variant-numeric: tabular-nums;
         }
 
@@ -269,7 +285,7 @@
 
         .nav-tabs { background: var(--dark-gray); border-top: 1px solid #262626; }
         .nav-container {
-            max-width: 1160px;
+            max-width: 1200px;
             margin: 0 auto;
             display: flex;
             overflow-x: auto;
@@ -280,8 +296,8 @@
             background: none;
             border: none;
             color: #a3a3a3;
-            padding: 13px 18px;
-            font-size: 0.88rem;
+            padding: 13px 16px;
+            font-size: 0.86rem;
             font-weight: 600;
             cursor: pointer;
             border-bottom: 2px solid transparent;
@@ -292,9 +308,9 @@
         .nav-btn.active { color: var(--white); border-bottom-color: var(--white); }
 
         main {
-            max-width: 1160px;
+            max-width: 1200px;
             width: 100%;
-            margin: 28px auto;
+            margin: 24px auto;
             padding: 0 20px;
             flex: 1;
         }
@@ -308,13 +324,13 @@
         }
 
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; align-items: start; }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
 
         .card {
-            background: rgba(255, 255, 255, 0.96);
+            background: rgba(255, 255, 255, 0.97);
             border-radius: 6px;
             border: 1px solid var(--border);
-            padding: 24px;
+            padding: 22px;
             margin-bottom: 22px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
         }
@@ -323,13 +339,15 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             padding-bottom: 12px;
             border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         .card-title {
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             font-weight: 700;
             color: var(--black);
             text-transform: uppercase;
@@ -341,7 +359,7 @@
             background: rgba(10, 10, 10, 0.96);
             color: var(--white);
             border-radius: 6px;
-            padding: 28px;
+            padding: 26px;
             border: 1px solid var(--black);
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
         }
@@ -350,19 +368,25 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 28px;
+            margin-bottom: 22px;
             font-size: 0.8rem;
             letter-spacing: 1px;
             color: #a3a3a3;
         }
 
         .vc-balance {
-            font-size: 2.3rem;
+            font-size: 2.2rem;
             font-weight: 800;
             color: var(--white);
-            margin-bottom: 24px;
+            margin-bottom: 6px;
             font-variant-numeric: tabular-nums;
             letter-spacing: -0.5px;
+        }
+
+        .vc-locked {
+            font-size: 0.82rem;
+            color: #a3a3a3;
+            margin-bottom: 20px;
         }
 
         .vc-details {
@@ -371,12 +395,12 @@
             font-size: 0.85rem;
             color: #d4d4d4;
             border-top: 1px solid #262626;
-            padding-top: 16px;
+            padding-top: 14px;
         }
 
         table { width: 100%; border-collapse: collapse; }
         th, td {
-            padding: 13px 14px;
+            padding: 12px 14px;
             text-align: left;
             border-bottom: 1px solid var(--border);
             font-size: 0.9rem;
@@ -386,11 +410,12 @@
             font-weight: 700;
             color: var(--mid-gray);
             text-transform: uppercase;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             letter-spacing: 0.5px;
         }
 
         .badge {
+            display: inline-block;
             padding: 3px 8px;
             border-radius: 3px;
             font-size: 0.72rem;
@@ -401,6 +426,138 @@
         .badge-admin { background: var(--black); color: var(--white); }
         .badge-user { background: var(--light-bg); color: var(--mid-gray); border: 1px solid var(--border); }
         .badge-status { background: var(--dark-gray); color: var(--white); border: 1px solid #404040; }
+        .badge-code { background: #e5e5e5; color: var(--black); font-family: monospace; font-size: 0.8rem; }
+
+        /* --- JOBS & FILTERS --- */
+        .filter-panel {
+            background: var(--light-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            align-items: end;
+        }
+
+        .job-card {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 18px;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.78rem;
+            color: var(--mid-gray);
+        }
+
+        .job-meta span {
+            background: var(--light-bg);
+            padding: 3px 8px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        .workers-list {
+            background: var(--light-bg);
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            border: 1px dashed var(--border);
+        }
+
+        /* --- LOTTERY --- */
+        .lotto-grid {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 6px;
+            max-width: 380px;
+            margin: 12px 0;
+        }
+
+        .lotto-num {
+            aspect-ratio: 1;
+            border: 1px solid var(--border);
+            background: var(--white);
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.12s;
+        }
+
+        .lotto-num.selected {
+            background: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+        }
+
+        .lotto-ball {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--black);
+            color: var(--white);
+            font-weight: 800;
+            font-size: 0.82rem;
+            margin-right: 4px;
+        }
+
+        /* --- GROUPS --- */
+        .group-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 820px) {
+            .group-layout { grid-template-columns: 1fr; }
+        }
+
+        .group-item {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            background: var(--white);
+            transition: 0.15s;
+        }
+        .group-item.active, .group-item:hover {
+            border-color: var(--black);
+            background: var(--light-bg);
+        }
+
+        .post-box {
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: var(--white);
+        }
+
+        .embedded-job {
+            margin-top: 8px;
+            padding: 10px 12px;
+            background: var(--light-bg);
+            border-left: 3px solid var(--black);
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
 
         #toast {
             position: fixed;
@@ -426,7 +583,7 @@
             color: var(--muted);
             border-top: 1px solid var(--border);
             text-align: center;
-            padding: 18px;
+            padding: 16px;
             font-size: 0.82rem;
             margin-top: 40px;
         }
@@ -444,6 +601,7 @@
             <div class="auth-tabs">
                 <button type="button" class="auth-tab active" id="tab-btn-login" onclick="switchAuthTab('login')">Bejelentkezés</button>
                 <button type="button" class="auth-tab" id="tab-btn-register" onclick="switchAuthTab('register')">Regisztráció</button>
+                <button type="button" class="auth-tab" id="tab-btn-help" onclick="switchAuthTab('help')">Segélykérő kulcs</button>
             </div>
             <div class="auth-body">
                 <!-- Bejelentkezés -->
@@ -489,6 +647,33 @@
                     </label>
                     <button type="submit" class="btn btn-primary">Számlanyitás (0 Ft)</button>
                 </form>
+
+                <!-- Segélykérő kulcs -->
+                <div id="help-form-container" style="display: none;">
+                    <form onsubmit="submitHelpRequest(event)">
+                        <div class="form-group">
+                            <label>Ki vagy te? (Fiókod neve)</label>
+                            <input type="text" id="help-user" class="form-control" required placeholder="Add meg a neved / felhasználóneved">
+                        </div>
+                        <div class="form-group">
+                            <label>Miért kéred a segélykérő kulcsot?</label>
+                            <textarea id="help-reason" class="form-control" rows="2" required placeholder="pl. Elfelejtettem a jelszavam, kérem a belépési kulcsot..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Segélykérő kulcs igénylése</button>
+                    </form>
+
+                    <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);">
+                        <div class="form-group" style="margin-bottom: 8px;">
+                            <label>Van már 12 karakteres kulcsod? Írd be:</label>
+                            <div style="display: flex; gap: 8px;">
+                                <input type="text" id="help-code-input" class="form-control" maxlength="12" placeholder="12 karakteres kód" style="font-family: monospace; text-transform: uppercase;">
+                                <button type="button" class="btn btn-solid" onclick="verifyHelpCodeManual()">Ellenőrzés</button>
+                            </div>
+                        </div>
+                        <div id="help-status-area" style="font-size: 0.82rem; color: var(--muted);"></div>
+                    </div>
+                </div>
+
                 <div id="db-status" style="font-size: 0.78rem; color: var(--muted); margin-top: 14px; text-align: center;">
                     Kapcsolódás a szerverhez...
                 </div>
@@ -512,14 +697,17 @@
                         <div style="font-weight: 700; font-size: 0.92rem;" id="header-username">-</div>
                         <div style="font-size: 0.75rem; color: #a3a3a3;" id="header-role">Ügyfél</div>
                     </div>
-                    <div class="balance-pill" id="header-balance">0 Ft</div>
+                    <div class="balance-pill" id="header-balance" title="Teljes egyenleg">0 Ft</div>
                     <button class="header-btn" onclick="logout()">Kilépés</button>
                 </div>
             </div>
             <nav class="nav-tabs">
                 <div class="nav-container">
                     <button class="nav-btn active" onclick="openTab('tab-dashboard', this)">Áttekintés & Utalás</button>
-                    <button class="nav-btn" onclick="openTab('tab-leaderboard', this)">Toplista & Elszámolás</button>
+                    <button class="nav-btn" onclick="openTab('tab-jobs', this)">Munkák & Megbízások</button>
+                    <button class="nav-btn" onclick="openTab('tab-groups', this)">Üzleti Csoportok</button>
+                    <button class="nav-btn" onclick="openTab('tab-lottery', this)">Bezzeg Lottó</button>
+                    <button class="nav-btn" onclick="openTab('tab-leaderboard', this)">Toplista</button>
                     <button class="nav-btn" onclick="openTab('tab-admins', this)">Adminisztráció</button>
                 </div>
             </nav>
@@ -534,8 +722,9 @@
                             <span style="font-weight: 700;">BEZZEG BANK SZÁMLA</span>
                             <span class="badge badge-status">ÉLŐ KAPCSOLAT</span>
                         </div>
-                        <div style="font-size: 0.78rem; color: #a3a3a3; text-transform: uppercase; letter-spacing: 0.5px;">Elérhető egyenleg</div>
+                        <div style="font-size: 0.76rem; color: #a3a3a3; text-transform: uppercase; letter-spacing: 0.5px;">Teljes egyenleg</div>
                         <div class="vc-balance" id="card-balance">0 Ft</div>
+                        <div class="vc-locked" id="card-available-info">Elérhető (elkölthető): 0 Ft | Zárolva munkákra: 0 Ft</div>
                         <div class="vc-details">
                             <div>
                                 <div style="font-size: 0.68rem; color: #737373;">SZÁMLATULAJDONOS</div>
@@ -573,7 +762,181 @@
                 </div>
             </section>
 
-            <!-- 2. FÜL: TOPLISTA & ELSZÁMOLÁS -->
+            <!-- 2. FÜL: MUNKÁK & MEGBÍZÁSOK -->
+            <section id="tab-jobs" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Új munka meghirdetése</h2>
+                        <span style="font-size: 0.8rem; color: var(--muted);">A díjazás összege zárolásra kerül a számládon a munka lezárásáig</span>
+                    </div>
+                    <form onsubmit="createJob(event)">
+                        <div class="grid-2" style="gap: 14px; margin-bottom: 12px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label>Munka megnevezése</label>
+                                <input type="text" id="job-title" class="form-control" required placeholder="pl. Díszletépítés / Videóvágás">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label>Határidő (meddig kell elvégezni)</label>
+                                <input type="text" id="job-deadline" class="form-control" required placeholder="pl. 2026.12.20. 18:00">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Részletes leírás / feltételek</label>
+                            <input type="text" id="job-desc" class="form-control" required placeholder="Mit pontosan kell elvégezni?">
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 14px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label>Díjazás összege (Ft)</label>
+                                <input type="number" id="job-reward" class="form-control" min="1" required placeholder="pl. 5000">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label>Kifizetés módja</label>
+                                <select id="job-payout-type" class="form-control">
+                                    <option value="per_person">Fejenként ennyit kapnak</option>
+                                    <option value="split">Ennyi oszlik el közöttük</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label>Max. jelentkezők (fő)</label>
+                                <input type="number" id="job-max-workers" class="form-control" min="1" max="50" value="1" required>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label>Minimum alaptőke feltétel (Ft)</label>
+                                <input type="number" id="job-min-capital" class="form-control" min="0" value="0" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-solid">Munka kiírása és összeg zárolása</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Elérhető munkák & Kereső</h2>
+                        <span style="font-size: 0.82rem; color: var(--muted);" id="jobs-count-label">0 aktív munka</span>
+                    </div>
+
+                    <!-- SZŰRŐ PANEL -->
+                    <div class="filter-panel">
+                        <div>
+                            <label style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:4px;">KERESÉS (SZÖVEG / FORRÁS KÓD)</label>
+                            <input type="text" id="filter-text" class="form-control" placeholder="pl. vágás vagy 849201..." oninput="renderJobs()">
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:4px;">
+                                JUTALOM: <span id="filter-reward-label">0 - 0 Ft</span>
+                            </label>
+                            <div style="display: flex; flex-direction: column; gap: 4px;">
+                                <input type="range" id="filter-min-reward" min="0" max="10000" value="0" oninput="onRewardSliderChange()">
+                                <input type="range" id="filter-max-reward" min="0" max="10000" value="10000" oninput="onRewardSliderChange()">
+                            </div>
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:4px;">CSOPORT TAG SZERINT</label>
+                            <select id="filter-group" class="form-control" onchange="renderJobs()">
+                                <option value="">Összes csoport / mindenki</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:4px;">SZEMÉLYES (HIRDETHETŐ)</label>
+                            <select id="filter-person" class="form-control" onchange="renderJobs()">
+                                <option value="">Bármelyik felhasználó</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="jobs-list-container" class="grid-3"></div>
+                </div>
+            </section>
+
+            <!-- 3. FÜL: ÜZLETI CSOPORTOK -->
+            <section id="tab-groups" class="tab-content">
+                <div class="grid-2" style="margin-bottom: 20px;">
+                    <div class="card" style="margin-bottom: 0;">
+                        <div class="card-header">
+                            <h2 class="card-title">Új üzleti csoport alapítása</h2>
+                        </div>
+                        <form onsubmit="createGroup(event)">
+                            <div class="form-group">
+                                <label>Csoport neve</label>
+                                <input type="text" id="group-name" class="form-control" required placeholder="pl. Forgatási Stáb / Kellékesek">
+                            </div>
+                            <div class="form-group">
+                                <label>Leírás / Cél</label>
+                                <input type="text" id="group-desc" class="form-control" required placeholder="Zárt üzleti közösség leírása">
+                            </div>
+                            <button type="submit" class="btn btn-solid">Csoport létrehozása</button>
+                        </form>
+                    </div>
+
+                    <div class="card" style="margin-bottom: 0;">
+                        <div class="card-header">
+                            <h2 class="card-title">Beérkezett csoportmeghívók</h2>
+                        </div>
+                        <div id="group-invites-container">
+                            <p style="font-size: 0.86rem; color: var(--muted);">Nincs függőben lévő meghívód.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Saját üzleti csoportjaim (Meghívásos alapú)</h2>
+                    </div>
+                    <div class="group-layout">
+                        <div>
+                            <div id="my-groups-list"></div>
+                        </div>
+                        <div id="active-group-view" style="border: 1px solid var(--border); border-radius: 6px; padding: 18px; background: var(--light-bg);">
+                            <p style="color: var(--muted); font-size: 0.9rem;">Válassz ki egy csoportot a bal oldali listából, vagy hozz létre egyet.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. FÜL: BEZZEG LOTTÓ -->
+            <section id="tab-lottery" class="tab-content">
+                <div class="grid-2">
+                    <div class="card" style="margin-bottom: 0;">
+                        <div class="card-header">
+                            <h2 class="card-title">Bezzeg Lottó – Számválasztás (5 / 45)</h2>
+                            <span class="badge badge-status" id="lotto-round-badge">1. Kör</span>
+                        </div>
+                        <p style="font-size: 0.86rem; color: var(--mid-gray); margin-bottom: 10px;">
+                            Válassz ki <strong>5 számot</strong> (1–45)! Egy szelvény ára: <strong>500 Ft</strong>, ami közvetlenül a nyereményalapot növeli.
+                        </p>
+                        <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 8px;" id="lotto-jackpot-display">
+                            Aktuális nyereményalap: 0 Ft
+                        </div>
+                        <div class="lotto-grid" id="lotto-numbers-grid"></div>
+                        <div style="display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap;">
+                            <button type="button" class="btn" onclick="randomLottoPick()">Véletlen tipp</button>
+                            <button type="button" class="btn btn-solid" onclick="buyLotteryTicket()">Szelvény megvétele (500 Ft)</button>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-bottom: 0;">
+                        <div class="card-header">
+                            <h2 class="card-title">Aktuális szelvények & Sorsolás</h2>
+                            <button type="button" id="admin-draw-lotto-btn" class="btn btn-sm btn-solid" style="display:none;" onclick="drawLottery()">Sorsolás indítása (Admin)</button>
+                        </div>
+                        <div id="lotto-last-draw" style="margin-bottom: 14px;"></div>
+                        <div style="max-height: 320px; overflow-y: auto;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Játékos</th>
+                                        <th>Megjátszott számok</th>
+                                        <th>Státusz</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="lotto-tickets-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. FÜL: TOPLISTA -->
             <section id="tab-leaderboard" class="tab-content">
                 <div class="card">
                     <div class="card-header">
@@ -587,7 +950,8 @@
                                     <th>#</th>
                                     <th>Név</th>
                                     <th>Státusz</th>
-                                    <th>Számlaegyenleg</th>
+                                    <th>Teljes egyenleg</th>
+                                    <th>Zárolt (Munkák)</th>
                                 </tr>
                             </thead>
                             <tbody id="leaderboard-body"></tbody>
@@ -596,50 +960,60 @@
                 </div>
             </section>
 
-            <!-- 3. FÜL: ADMINISZTRÁCIÓ -->
+            <!-- 6. FÜL: ADMINISZTRÁCIÓ -->
             <section id="tab-admins" class="tab-content">
                 <div class="card">
                     <div class="card-header">
                         <h2 class="card-title">Adminisztrátorok</h2>
                     </div>
                     <p style="font-size: 0.88rem; color: var(--mid-gray); margin-bottom: 16px;">
-                        A kezdő összegek kiosztására és a forgatás végi elszámolás felügyeletére jogosult személyek:
+                        A kezdő összegek kiosztására, a lottósorsolásra és a segélykérő kulcsok kiadására jogosult személyek:
                     </p>
                     <div id="admin-list-container" class="grid-3"></div>
                 </div>
 
                 <!-- Csak Adminoknak látható vezérlőpult -->
-                <div class="card" id="admin-control-panel" style="display: none; border: 2px solid var(--black);">
-                    <div class="card-header">
-                        <h2 class="card-title">Jegybanki Kezelőpult (Kezdőösszeg / Módosítás)</h2>
-                        <span class="badge badge-admin">Admin</span>
+                <div id="admin-control-panel" style="display: none;">
+                    <div class="card" style="border: 2px solid var(--black);">
+                        <div class="card-header">
+                            <h2 class="card-title">Jegybanki Kezelőpult (Kezdőösszeg / Módosítás)</h2>
+                            <span class="badge badge-admin">Admin</span>
+                        </div>
+                        <form onsubmit="adminModifyBalance(event)" style="display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end;">
+                            <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 180px;">
+                                <label>Felhasználó</label>
+                                <select id="admin-target-user" class="form-control"></select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 160px;">
+                                <label>Összeg (+ / - Ft)</label>
+                                <input type="number" id="admin-amount" class="form-control" required placeholder="pl. 10000 vagy -2000">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 150px;">
+                                <label>Jogosultság</label>
+                                <select id="admin-role-select" class="form-control">
+                                    <option value="keep">Rang megtartása</option>
+                                    <option value="admin">Adminná tétel</option>
+                                    <option value="user">Ügyféllé tétel</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-solid">Végrehajtás</button>
+                        </form>
                     </div>
-                    <form onsubmit="adminModifyBalance(event)" style="display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end;">
-                        <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 180px;">
-                            <label>Felhasználó</label>
-                            <select id="admin-target-user" class="form-control"></select>
+
+                    <div class="card" style="border: 2px solid var(--black);">
+                        <div class="card-header">
+                            <h2 class="card-title">Beérkezett Segélykérő kulcs igénylések</h2>
+                            <span class="badge badge-admin">12 karakteres kód generátor</span>
                         </div>
-                        <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 160px;">
-                            <label>Összeg (+ / - Ft)</label>
-                            <input type="number" id="admin-amount" class="form-control" required placeholder="pl. 10000 vagy -2000">
-                        </div>
-                        <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 150px;">
-                            <label>Jogosultság</label>
-                            <select id="admin-role-select" class="form-control">
-                                <option value="keep">Rang megtartása</option>
-                                <option value="admin">Adminná tétel</option>
-                                <option value="user">Ügyféllé tétel</option>
-                            </select>
-                        </div>
-                        <button type="submit" class="btn btn-solid">Végrehajtás</button>
-                    </form>
+                        <div id="admin-help-requests-container"></div>
+                    </div>
                 </div>
             </section>
         </main>
 
         <footer>
             &copy; 2026 <strong>Bezzeg Bank</strong> — Bezzeg Stúdió – Pénzügyi felület. <br>
-            <span style="font-size: 0.75rem;">Belső elszámolási rendszer: a forgatások lezárásáig minden tranzakció virtuális egyenlegen történik.</span>
+            <span style="font-size: 0.75rem;">Belső elszámolási rendszer: minden tranzakció, munka és lottó virtuális egyenlegen történik.</span>
         </footer>
     </div>
 
@@ -648,13 +1022,31 @@
     <script>
         const SUPABASE_URL = "https://ufvmzgiegwmuzdrdnjaj.supabase.co";
         const SUPABASE_KEY = "sb_publishable__7QzPLZiGHzqYYy2PAjXSg_4tgR3rrP";
-        const REST_ENDPOINT = `${SUPABASE_URL}/rest/v1/bezzeg_users`;
+
+        const EP_USERS = `${SUPABASE_URL}/rest/v1/bezzeg_users`;
+        const EP_JOBS = `${SUPABASE_URL}/rest/v1/bezzeg_jobs`;
+        const EP_GROUPS = `${SUPABASE_URL}/rest/v1/bezzeg_groups`;
+        const EP_POSTS = `${SUPABASE_URL}/rest/v1/bezzeg_group_posts`;
+        const EP_LOTTERY = `${SUPABASE_URL}/rest/v1/bezzeg_lottery`;
+        const EP_HELP = `${SUPABASE_URL}/rest/v1/bezzeg_help_requests`;
 
         const NAPI_JUTALOM = 500;
+        const LOTTO_TICKET_PRICE = 500;
         const SESSION_KEY = 'bezzeg_bank_supabase_user';
 
         let currentUser = null;
         let usersCache = {};
+        let jobsCache = [];
+        let groupsCache = [];
+        let groupPostsCache = [];
+        let lotteryCache = [];
+        let helpRequestsCache = [];
+
+        let activeGroupId = null;
+        let selectedLottoNumbers = [];
+        let sliderUserTouched = false;
+        let activeHelpRequestId = null;
+        let verifiedTargetUsername = null;
 
         const apiHeaders = {
             'apikey': SUPABASE_KEY,
@@ -678,7 +1070,39 @@
             return new Date().toLocaleDateString('hu-HU');
         }
 
-        // --- JELSZÓ MEGJELENÍTÉS (SZEM IKON) ---
+        function generateRandomCode(len = 12) {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let res = '';
+            for (let i = 0; i < len; i++) {
+                res += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return res;
+        }
+
+        function generateJobSourceCode() {
+            return String(Math.floor(10000000 + Math.random() * 90000000));
+        }
+
+        // --- ZÁROLT ÖSSZEG SZÁMÍTÁSA AKTÍV MUNKÁKBÓL ---
+        function getLockedBalance(username) {
+            let locked = 0;
+            jobsCache.forEach(j => {
+                if (j.creator === username && j.status === 'open') {
+                    const cost = j.payout_type === 'per_person'
+                        ? Number(j.reward) * Number(j.max_workers)
+                        : Number(j.reward);
+                    locked += cost;
+                }
+            });
+            return locked;
+        }
+
+        function getAvailableBalance(username) {
+            if (!usersCache[username]) return 0;
+            return Number(usersCache[username].balance) - getLockedBalance(username);
+        }
+
+        // --- JELSZÓ MEGJELENÍTÉS ---
         function togglePasswordVisibility(inputId, btn) {
             const input = document.getElementById(inputId);
             if (input.type === 'password') {
@@ -690,28 +1114,19 @@
             }
         }
 
-        // --- KÖZVETLEN ADATBÁZIS KOMMUNIKÁCIÓ ---
-        async function loadAllUsers(silent = false) {
+        // --- ADATBÁZIS SZINKRONIZÁLÁS ---
+        async function loadAllData(silent = false) {
             try {
-                const res = await fetch(`${REST_ENDPOINT}?select=*`, {
-                    method: 'GET',
-                    headers: apiHeaders
-                });
-
-                if (!res.ok) {
-                    const errText = await res.text();
-                    console.error("Supabase hiba:", res.status, errText);
-                    if (!silent) {
-                        document.getElementById('db-status').textContent = `Szerver hiba (${res.status}): Ellenőrizd az SQL táblát!`;
-                    }
+                const resUsers = await fetch(`${EP_USERS}?select=*`, { headers: apiHeaders });
+                if (!resUsers.ok) {
+                    if (!silent) document.getElementById('db-status').textContent = `Szerver hiba (${resUsers.status})`;
                     return false;
                 }
-
-                const data = await res.json();
+                const uData = await resUsers.json();
                 const oldBal = (currentUser && usersCache[currentUser]) ? Number(usersCache[currentUser].balance) : null;
 
                 usersCache = {};
-                data.forEach(u => { usersCache[u.username] = u; });
+                uData.forEach(u => { usersCache[u.username] = u; });
 
                 if (currentUser && usersCache[currentUser] && oldBal !== null) {
                     const newBal = Number(usersCache[currentUser].balance);
@@ -720,14 +1135,35 @@
                     }
                 }
 
+                // További modulok párhuzamos lekérése
+                const [rJobs, rGroups, rPosts, rLotto, rHelp] = await Promise.all([
+                    fetch(`${EP_JOBS}?select=*&order=created_at.desc`, { headers: apiHeaders }),
+                    fetch(`${EP_GROUPS}?select=*&order=created_at.desc`, { headers: apiHeaders }),
+                    fetch(`${EP_POSTS}?select=*&order=created_at.asc`, { headers: apiHeaders }),
+                    fetch(`${EP_LOTTERY}?select=*&order=created_at.desc`, { headers: apiHeaders }),
+                    fetch(`${EP_HELP}?select=*&order=created_at.desc`, { headers: apiHeaders })
+                ]);
+
+                if (rJobs.ok) jobsCache = await rJobs.json();
+                if (rGroups.ok) groupsCache = await rGroups.json();
+                if (rPosts.ok) groupPostsCache = await rPosts.json();
+                if (rLotto.ok) lotteryCache = await rLotto.json();
+                if (rHelp.ok) helpRequestsCache = await rHelp.json();
+
                 document.getElementById('db-status').textContent = 'Kapcsolódva a szerverhez';
-                if (currentUser && usersCache[currentUser]) renderAll();
+
+                // Ha a belépő képernyőn épp várja a segélykérő kulcsot
+                if (!currentUser && activeHelpRequestId) {
+                    checkActiveHelpRequestStatus();
+                }
+
+                if (currentUser && usersCache[currentUser]) {
+                    renderAll();
+                }
                 return true;
             } catch (err) {
                 console.error("Hálózati hiba:", err);
-                if (!silent) {
-                    document.getElementById('db-status').textContent = 'Hálózati hiba a kapcsolódáskor.';
-                }
+                if (!silent) document.getElementById('db-status').textContent = 'Hálózati hiba a kapcsolódáskor.';
                 return false;
             }
         }
@@ -740,7 +1176,7 @@
 
             if (user.last_daily_date !== today) {
                 const newBalance = Number(user.balance) + NAPI_JUTALOM;
-                const res = await fetch(`${REST_ENDPOINT}?username=eq.${encodeURIComponent(username)}`, {
+                const res = await fetch(`${EP_USERS}?username=eq.${encodeURIComponent(username)}`, {
                     method: 'PATCH',
                     headers: apiHeaders,
                     body: JSON.stringify({ balance: newBalance, last_daily_date: today })
@@ -750,17 +1186,90 @@
                     user.balance = newBalance;
                     user.last_daily_date = today;
                     showToast(`Napi belépési jutalom jóváírva: +${formatMoney(NAPI_JUTALOM)}`);
-                    renderAll();
                 }
             }
         }
 
-        // --- HITELESÍTÉS ---
+        // --- HITELESÍTÉS & SEGÉLYKÉRŐ KULCS ---
         function switchAuthTab(tab) {
             document.getElementById('tab-btn-login').classList.toggle('active', tab === 'login');
             document.getElementById('tab-btn-register').classList.toggle('active', tab === 'register');
+            document.getElementById('tab-btn-help').classList.toggle('active', tab === 'help');
+
             document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
             document.getElementById('register-form').style.display = tab === 'register' ? 'block' : 'none';
+            document.getElementById('help-form-container').style.display = tab === 'help' ? 'block' : 'none';
+        }
+
+        async function submitHelpRequest(e) {
+            e.preventDefault();
+            const username = document.getElementById('help-user').value.trim();
+            const reason = document.getElementById('help-reason').value.trim();
+
+            await loadAllData(true);
+            if (!usersCache[username]) {
+                return showToast('Nem található ilyen nevű regisztrált felhasználó!');
+            }
+
+            const res = await fetch(EP_HELP, {
+                method: 'POST',
+                headers: apiHeaders,
+                body: JSON.stringify({ username, reason, status: 'pending' })
+            });
+
+            if (res.ok) {
+                const inserted = await res.json();
+                activeHelpRequestId = inserted[0].id;
+                document.getElementById('help-status-area').innerHTML = `
+                    <div style="padding: 10px; background: var(--light-bg); border: 1px solid var(--border); border-radius: 4px; margin-top: 8px;">
+                        <strong>Kérelem elküldve!</strong> Várakozás az adminisztrátor által küldött 12 karakteres kulcsra... (Automatikusan frissül)
+                    </div>
+                `;
+                showToast('Segélykérő kérelem elküldve az adminoknak.');
+            } else {
+                showToast('Hiba történt a kérelem küldésekor. Ellenőrizd az SQL táblákat!');
+            }
+        }
+
+        function checkActiveHelpRequestStatus() {
+            const req = helpRequestsCache.find(r => r.id === activeHelpRequestId);
+            if (req && req.status === 'approved' && req.code) {
+                displayVerifiedCredentials(req.username, req.code);
+            }
+        }
+
+        async function verifyHelpCodeManual() {
+            const code = document.getElementById('help-code-input').value.trim().toUpperCase();
+            if (code.length !== 12) return showToast('A kulcsnak pontosan 12 karakteresnek kell lennie!');
+
+            await loadAllData(true);
+            const req = helpRequestsCache.find(r => r.code === code && r.status === 'approved');
+            if (!req) {
+                return showToast('Érvénytelen vagy még jóvá nem hagyott 12 karakteres kulcs.');
+            }
+            displayVerifiedCredentials(req.username, req.code);
+        }
+
+        function displayVerifiedCredentials(username, code) {
+            const uObj = usersCache[username];
+            if (!uObj) return;
+            verifiedTargetUsername = username;
+            document.getElementById('help-code-input').value = code;
+            document.getElementById('help-status-area').innerHTML = `
+                <div class="verified-box">
+                    <div style="font-weight: 800; color: var(--accent-green); font-size: 1rem; margin-bottom: 6px;">✓ IGAZOLVA</div>
+                    <div style="font-size: 0.88rem; margin-bottom: 4px;"><strong>Kulcs:</strong> <span style="font-family: monospace;">${code}</span></div>
+                    <div style="font-size: 0.9rem; margin-bottom: 4px;"><strong>Felhasználónév:</strong> ${uObj.username}</div>
+                    <div style="font-size: 0.9rem; margin-bottom: 12px;"><strong>Jelszó:</strong> <span style="font-family: monospace; background:#fff; padding:2px 6px; border:1px solid #ccc;">${uObj.password}</span></div>
+                    <button type="button" class="btn btn-primary" onclick="confirmVerifiedLogin()">OK – Tovább az oldalra bejelentkezve</button>
+                </div>
+            `;
+        }
+
+        async function confirmVerifiedLogin() {
+            if (!verifiedTargetUsername) return;
+            await loginSuccess(verifiedTargetUsername, true, false);
+            showToast('Sikeres belépés segélykérő kulccsal!');
         }
 
         async function handleLogin(e) {
@@ -769,7 +1278,7 @@
             const p = document.getElementById('login-pass').value;
             const rem = document.getElementById('login-remember').checked;
 
-            const ok = await loadAllUsers();
+            const ok = await loadAllData();
             if (!ok) return showToast('Nem sikerült elérni az adatbázist.');
 
             if (usersCache[u] && usersCache[u].password === p) {
@@ -785,12 +1294,10 @@
             const p = document.getElementById('reg-pass').value;
             const rem = document.getElementById('reg-remember').checked;
 
-            const ok = await loadAllUsers();
+            const ok = await loadAllData();
             if (!ok) return showToast('Nem sikerült elérni az adatbázist.');
 
-            if (usersCache[u]) {
-                return showToast('Ez a felhasználónév már foglalt.');
-            }
+            if (usersCache[u]) return showToast('Ez a felhasználónév már foglalt.');
 
             const randomIban = `BZ01-${Math.floor(1000+Math.random()*9000)}-${Math.floor(1000+Math.random()*9000)}`;
             const newUser = {
@@ -802,17 +1309,13 @@
                 last_daily_date: getTodayStr()
             };
 
-            const res = await fetch(REST_ENDPOINT, {
+            const res = await fetch(EP_USERS, {
                 method: 'POST',
                 headers: apiHeaders,
                 body: JSON.stringify(newUser)
             });
 
-            if (!res.ok) {
-                const errDetail = await res.text();
-                console.error("Regisztrációs hiba:", errDetail);
-                return showToast(`Regisztrációs hiba (${res.status}).`);
-            }
+            if (!res.ok) return showToast(`Regisztrációs hiba (${res.status}).`);
 
             usersCache[u] = newUser;
             await loginSuccess(u, rem, true);
@@ -854,35 +1357,36 @@
             btn.classList.add('active');
         }
 
-        // --- ÁTUTALÁS ---
+        // --- ÁTUTALÁS (ZÁROLT ÖSSZEG FIGYELEMBEVÉTELÉVEL) ---
         async function handleTransfer(e) {
             e.preventDefault();
             const to = document.getElementById('tx-recipient').value;
             const amount = parseInt(document.getElementById('tx-amount').value);
             const msg = document.getElementById('tx-message').value.trim();
 
-            if (!to || to === currentUser) return showToast('Válassz érvényes címzettet.');
+            if (!to || to === currentUser) return showToast('Válassz érvénytelen helyett érvényes címzettet.');
             if (isNaN(amount) || amount <= 0) return showToast('Érvénytelen összeg.');
 
-            await loadAllUsers(true);
+            await loadAllData(true);
             const sender = usersCache[currentUser];
             const receiver = usersCache[to];
+            const available = getAvailableBalance(currentUser);
 
             if (!sender || !receiver) return showToast('Hiba a címzett lekérésekor.');
-            if (Number(sender.balance) < amount) {
-                return showToast('Nincs elegendő fedezet a számládon.');
+            if (available < amount) {
+                return showToast(`Nincs elég elkölthető egyenleged! (Elérhető: ${formatMoney(available)}, zárolva munkákra: ${formatMoney(getLockedBalance(currentUser))})`);
             }
 
             const newSenderBal = Number(sender.balance) - amount;
             const newReceiverBal = Number(receiver.balance) + amount;
 
-            const r1 = await fetch(`${REST_ENDPOINT}?username=eq.${encodeURIComponent(currentUser)}`, {
+            const r1 = await fetch(`${EP_USERS}?username=eq.${encodeURIComponent(currentUser)}`, {
                 method: 'PATCH',
                 headers: apiHeaders,
                 body: JSON.stringify({ balance: newSenderBal })
             });
 
-            const r2 = await fetch(`${REST_ENDPOINT}?username=eq.${encodeURIComponent(to)}`, {
+            const r2 = await fetch(`${EP_USERS}?username=eq.${encodeURIComponent(to)}`, {
                 method: 'PATCH',
                 headers: apiHeaders,
                 body: JSON.stringify({ balance: newReceiverBal })
@@ -890,11 +1394,677 @@
 
             if (r1.ok && r2.ok) {
                 e.target.reset();
-                await loadAllUsers(true);
+                await loadAllData(true);
                 showToast(`Átutalva: ${formatMoney(amount)} (${to}) — „${msg}”`);
             } else {
                 showToast('Hiba történt az utalás végrehajtásakor.');
             }
+        }
+
+        // --- MUNKA RENDSZER ---
+        async function createJob(e) {
+            e.preventDefault();
+            const title = document.getElementById('job-title').value.trim();
+            const deadline = document.getElementById('job-deadline').value.trim();
+            const description = document.getElementById('job-desc').value.trim();
+            const reward = parseInt(document.getElementById('job-reward').value);
+            const payout_type = document.getElementById('job-payout-type').value;
+            const max_workers = parseInt(document.getElementById('job-max-workers').value);
+            const min_capital = parseInt(document.getElementById('job-min-capital').value) || 0;
+
+            await loadAllData(true);
+            const totalRequiredLock = payout_type === 'per_person' ? reward * max_workers : reward;
+            const available = getAvailableBalance(currentUser);
+
+            if (available < totalRequiredLock) {
+                return showToast(`Nincs elég elkölthető egyenleged a munka zárolásához! Szükséges: ${formatMoney(totalRequiredLock)}, elérhető: ${formatMoney(available)}.`);
+            }
+
+            const newJob = {
+                source_code: generateJobSourceCode(),
+                creator: currentUser,
+                title,
+                description,
+                deadline,
+                reward,
+                payout_type,
+                max_workers,
+                min_capital,
+                workers: [],
+                status: 'open'
+            };
+
+            const res = await fetch(EP_JOBS, {
+                method: 'POST',
+                headers: apiHeaders,
+                body: JSON.stringify(newJob)
+            });
+
+            if (res.ok) {
+                e.target.reset();
+                sliderUserTouched = false;
+                await loadAllData(true);
+                showToast(`Munka meghirdetve! Zárolt fedezet: ${formatMoney(totalRequiredLock)}.`);
+            } else {
+                showToast('Hiba a munka létrehozásakor.');
+            }
+        }
+
+        async function acceptJob(jobId) {
+            await loadAllData(true);
+            const job = jobsCache.find(j => j.id === jobId);
+            if (!job || job.status !== 'open') return showToast('Ez a munka már nem elérhető.');
+            if (job.creator === currentUser) return showToast('A saját munkádat nem vállalhatod el.');
+
+            const workers = Array.isArray(job.workers) ? [...job.workers] : [];
+            if (workers.includes(currentUser)) return showToast('Már elvállaltad ezt a munkát.');
+            if (workers.length >= Number(job.max_workers)) return showToast('Betelt a létszám erre a munkára.');
+
+            const userBal = Number(usersCache[currentUser].balance);
+            if (userBal < Number(job.min_capital)) {
+                return showToast(`Nincs meg a szükséges alaptőkéd (${formatMoney(job.min_capital)}) ehhez a munkához!`);
+            }
+
+            workers.push(currentUser);
+            const res = await fetch(`${EP_JOBS}?id=eq.${jobId}`, {
+                method: 'PATCH',
+                headers: apiHeaders,
+                body: JSON.stringify({ workers })
+            });
+
+            if (res.ok) {
+                await loadAllData(true);
+                showToast('Sikeresen elvállaltad a munkát! Bekerültél a listába.');
+            }
+        }
+
+        async function completeAndPayJob(jobId) {
+            await loadAllData(true);
+            const job = jobsCache.find(j => j.id === jobId);
+            if (!job || job.creator !== currentUser || job.status !== 'open') return;
+
+            const workers = Array.isArray(job.workers) ? job.workers : [];
+            if (workers.length === 0) {
+                return showToast('Még senki nem vállalta el a munkát. Ha törölni szeretnéd, használd a Visszavonás gombot.');
+            }
+
+            const perWorkerPay = job.payout_type === 'per_person'
+                ? Number(job.reward)
+                : Math.floor(Number(job.reward) / workers.length);
+
+            const totalPay = perWorkerPay * workers.length;
+            const creatorNewBal = Number(usersCache[currentUser].balance) - totalPay;
+
+            // Hirdető egyenlegének csökkentése
+            await fetch(`${EP_USERS}?username=eq.${encodeURIComponent(currentUser)}`, {
+                method: 'PATCH',
+                headers: apiHeaders,
+                body: JSON.stringify({ balance: Math.max(0, creatorNewBal) })
+            });
+
+            // Elvállalók kifizetése
+            for (const w of workers) {
+                if (usersCache[w]) {
+                    const wNewBal = Number(usersCache[w].balance) + perWorkerPay;
+                    await fetch(`${EP_USERS}?username=eq.${encodeURIComponent(w)}`, {
+                        method: 'PATCH',
+                        headers: apiHeaders,
+                        body: JSON.stringify({ balance: wNewBal })
+                    });
+                }
+            }
+
+            // Munka lezárása (ez automatikusan feloldja a maradék zárolást is)
+            await fetch(`${EP_JOBS}?id=eq.${jobId}`, {
+                method: 'PATCH',
+                headers: apiHeaders,
+                body: JSON.stringify({ status: 'completed' })
+            });
+
+            await loadAllData(true);
+            showToast(`Munka lezárva és kifizetve (${formatMoney(perWorkerPay)} / fő)!`);
+        }
+
+        async function cancelJob(jobId) {
+            await loadAllData(true);
+            const job = jobsCache.find(j => j.id === jobId);
+            if (!job || job.creator !== currentUser) return;
+
+            await fetch(`${EP_JOBS}?id=eq.${jobId}`, {
+                method: 'PATCH',
+                headers: apiHeaders,
+                body: JSON.stringify({ status: 'cancelled' })
+            });
+            await loadAllData(true);
+            showToast('Munka visszavonva, a zárolt összeg felszabadult.');
+        }
+
+        function copySourceCode(code) {
+            navigator.clipboard.writeText(code);
+            showToast(`Forráskód másolva: ${code} (Beillesztheted üzleti csoportba!)`);
+        }
+
+        function getEffectiveJobReward(job) {
+            return Number(job.reward);
+        }
+
+        function syncRewardSliders() {
+            const openJobs = jobsCache.filter(j => j.status === 'open');
+            const minSlider = document.getElementById('filter-min-reward');
+            const maxSlider = document.getElementById('filter-max-reward');
+
+            if (openJobs.length === 0) {
+                minSlider.min = 0; minSlider.max = 0; minSlider.value = 0;
+                maxSlider.min = 0; maxSlider.max = 0; maxSlider.value = 0;
+                document.getElementById('filter-reward-label').textContent = '0 - 0 Ft';
+                return;
+            }
+
+            const rewards = openJobs.map(j => getEffectiveJobReward(j));
+            const minVal = Math.min(...rewards);
+            const maxVal = Math.max(...rewards);
+
+            minSlider.min = minVal;
+            minSlider.max = maxVal;
+            maxSlider.min = minVal;
+            maxSlider.max = maxVal;
+
+            if (!sliderUserTouched) {
+                minSlider.value = minVal;
+                maxSlider.value = maxVal;
+            }
+
+            document.getElementById('filter-reward-label').textContent = `${formatMoney(minSlider.value)} – ${formatMoney(maxSlider.value)}`;
+        }
+
+        function onRewardSliderChange() {
+            sliderUserTouched = true;
+            const minSlider = document.getElementById('filter-min-reward');
+            const maxSlider = document.getElementById('filter-max-reward');
+            if (Number(minSlider.value) > Number(maxSlider.value)) {
+                maxSlider.value = minSlider.value;
+            }
+            document.getElementById('filter-reward-label').textContent = `${formatMoney(minSlider.value)} – ${formatMoney(maxSlider.value)}`;
+            renderJobs();
+        }
+
+        function renderJobs() {
+            syncRewardSliders();
+
+            const searchText = document.getElementById('filter-text').value.trim().toLowerCase();
+            const minR = Number(document.getElementById('filter-min-reward').value);
+            const maxR = Number(document.getElementById('filter-max-reward').value);
+            const groupIdFilter = document.getElementById('filter-group').value;
+            const personFilter = document.getElementById('filter-person').value;
+
+            let allowedCreatorsByGroup = null;
+            if (groupIdFilter) {
+                const grp = groupsCache.find(g => String(g.id) === String(groupIdFilter));
+                if (grp && Array.isArray(grp.members)) {
+                    allowedCreatorsByGroup = grp.members;
+                }
+            }
+
+            const filtered = jobsCache.filter(j => {
+                if (j.status !== 'open') return false;
+                const rew = getEffectiveJobReward(j);
+                if (rew < minR || rew > maxR) return false;
+                if (personFilter && j.creator !== personFilter) return false;
+                if (allowedCreatorsByGroup && !allowedCreatorsByGroup.includes(j.creator)) return false;
+                if (searchText) {
+                    const hay = `${j.title} ${j.description} ${j.creator} ${j.source_code}`.toLowerCase();
+                    if (!hay.includes(searchText)) return false;
+                }
+                return true;
+            });
+
+            document.getElementById('jobs-count-label').textContent = `${filtered.length} megjelenített munka`;
+            const container = document.getElementById('jobs-list-container');
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p style="color: var(--muted); font-size: 0.9rem;">Nincs a szűrésnek megfelelő aktív munka.</p>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(j => {
+                const workers = Array.isArray(j.workers) ? j.workers : [];
+                const isCreator = j.creator === currentUser;
+                const alreadyJoined = workers.includes(currentUser);
+                const isFull = workers.length >= Number(j.max_workers);
+                const payoutLabel = j.payout_type === 'per_person' ? 'Fejenként' : 'Elosztva';
+
+                let actionHtml = '';
+                if (isCreator) {
+                    actionHtml = `
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="btn btn-sm btn-solid" onclick="completeAndPayJob(${j.id})">Kifizetés & Lezárás</button>
+                            <button type="button" class="btn btn-sm" onclick="cancelJob(${j.id})">Visszavonás</button>
+                        </div>
+                    `;
+                } else if (alreadyJoined) {
+                    actionHtml = `<span class="badge badge-admin">Elvállaltad ✓</span>`;
+                } else if (isFull) {
+                    actionHtml = `<span class="badge badge-user">Betelt</span>`;
+                } else {
+                    actionHtml = `<button type="button" class="btn btn-sm btn-solid" onclick="acceptJob(${j.id})">Vállalom</button>`;
+                }
+
+                return `
+                    <div class="job-card">
+                        <div>
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
+                                <strong style="font-size:1rem;">${j.title}</strong>
+                                <span class="badge badge-code" style="cursor:pointer;" onclick="copySourceCode('${j.source_code}')" title="Kattints a másoláshoz">Forrás: ${j.source_code}</span>
+                            </div>
+                            <p style="font-size:0.86rem; color:var(--mid-gray); margin-bottom:10px;">${j.description || ''}</p>
+                            <div class="job-meta" style="margin-bottom:10px;">
+                                <span>Kiíró: <strong>${j.creator}</strong></span>
+                                <span>Díjazás: <strong>${formatMoney(j.reward)}</strong> (${payoutLabel})</span>
+                                <span>Határidő: ${j.deadline}</span>
+                                <span>Min. alaptőke: ${formatMoney(j.min_capital)}</span>
+                                <span>Létszám: ${workers.length} / ${j.max_workers} fő</span>
+                            </div>
+                            <div class="workers-list">
+                                <strong>Elvállalták:</strong> ${workers.length > 0 ? workers.join(', ') : 'Még senki'}
+                            </div>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border);">
+                            <button type="button" class="btn btn-sm" onclick="copySourceCode('${j.source_code}')">Forrás másolása</button>
+                            ${actionHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- ÜZLETI CSOPORTOK ---
+        async function createGroup(e) {
+            e.preventDefault();
+            const name = document.getElementById('group-name').value.trim();
+            const description = document.getElementById('group-desc').value.trim();
+
+            const res = await fetch(EP_GROUPS, {
+                method: 'POST',
+                headers: apiHeaders,
+                body: JSON.stringify({
+                    name,
+                    description,
+                    owner: currentUser,
+                    members: [currentUser],
+                    invited: []
+                })
+            });
+
+            if (res.ok) {
+                const created = await res.json();
+                activeGroupId = created[0].id;
+                e.target.reset();
+                await loadAllData(true);
+                showToast(`Üzleti csoport létrehozva: ${name}`);
+            }
+        }
+
+        async function inviteUserToGroup(groupId) {
+            const select = document.getElementById('group-invite-select');
+            const target = select.value;
+            if (!target) return;
+
+            await loadAllData(true);
+            const grp = groupsCache.find(g => g.id === groupId);
+            if (!grp) return;
+
+            const members = Array.isArray(grp.members) ? grp.members : [];
+            const invited = Array.isArray(grp.invited) ? [...grp.invited] : [];
+
+            if (members.includes(target)) return showToast('Már tagja a csoportnak.');
+            if (invited.includes(target)) return showToast('Már meghívtad ezt a felhasználót.');
+
+            invited.push(target);
+            const res = await fetch(`${EP_GROUPS}?id=eq.${groupId}`, {
+                method: 'PATCH',
+                headers: apiHeaders,
+                body: JSON.stringify({ invited })
+            });
+
+            if (res.ok) {
+                await loadAllData(true);
+                showToast(`Meghívó elküldve: ${target}`);
+            }
+        }
+
+        async function acceptGroupInvite(groupId) {
+            await loadAllData(true);
+            const grp = groupsCache.find(g => g.id === groupId);
+            if (!grp) return;
+
+            const members = Array.isArray(grp.members) ? [...grp.members] : [];
+            const invited = (Array.isArray(grp.invited) ? grp.invited : []).filter(u => u !== currentUser);
+
+            if (!members.includes(currentUser)) members.push(currentUser);
+
+            const res = await fetch(`${EP_GROUPS}?id=eq.${groupId}`, {
+                method: 'PATCH',
+                headers: apiHeaders,
+                body: JSON.stringify({ members, invited })
+            });
+
+            if (res.ok) {
+                activeGroupId = groupId;
+                await loadAllData(true);
+                showToast(`Beléptél a csoportba: ${grp.name}`);
+            }
+        }
+
+        async function postToGroup(e, groupId) {
+            e.preventDefault();
+            const content = document.getElementById('group-post-text').value.trim();
+            const job_source_code = document.getElementById('group-post-source').value.trim();
+
+            if (!content && !job_source_code) return showToast('Írj ajánlatot vagy adj meg egy munka forráskódot!');
+
+            const res = await fetch(EP_POSTS, {
+                method: 'POST',
+                headers: apiHeaders,
+                body: JSON.stringify({
+                    group_id: groupId,
+                    author: currentUser,
+                    content,
+                    job_source_code: job_source_code || null
+                })
+            });
+
+            if (res.ok) {
+                e.target.reset();
+                await loadAllData(true);
+                showToast('Ajánlat / Munka forrás közzétéve a csoportban.');
+            }
+        }
+
+        function renderGroups() {
+            // Meghívók listája
+            const myInvites = groupsCache.filter(g => Array.isArray(g.invited) && g.invited.includes(currentUser));
+            const invitesEl = document.getElementById('group-invites-container');
+            if (myInvites.length === 0) {
+                invitesEl.innerHTML = `<p style="font-size: 0.86rem; color: var(--muted);">Nincs függőben lévő meghívód.</p>`;
+            } else {
+                invitesEl.innerHTML = myInvites.map(g => `
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:10px; border:1px solid var(--border); border-radius:4px; margin-bottom:8px;">
+                        <div>
+                            <strong>${g.name}</strong>
+                            <div style="font-size:0.78rem; color:var(--muted);">Alapító: ${g.owner}</div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-solid" onclick="acceptGroupInvite(${g.id})">Belépés elfogadása</button>
+                    </div>
+                `).join('');
+            }
+
+            // Saját csoportok (ahol tag vagyok)
+            const myGroups = groupsCache.filter(g => Array.isArray(g.members) && g.members.includes(currentUser));
+            const listEl = document.getElementById('my-groups-list');
+
+            if (myGroups.length === 0) {
+                listEl.innerHTML = `<p style="font-size: 0.86rem; color: var(--muted);">Még nem vagy tagja egyetlen csoportnak sem.</p>`;
+                document.getElementById('active-group-view').innerHTML = `<p style="color: var(--muted); font-size: 0.9rem;">Hozz létre egy üzleti csoportot, vagy fogadj el egy meghívót!</p>`;
+                return;
+            }
+
+            if (!activeGroupId || !myGroups.some(g => g.id === activeGroupId)) {
+                activeGroupId = myGroups[0].id;
+            }
+
+            listEl.innerHTML = myGroups.map(g => `
+                <div class="group-item ${g.id === activeGroupId ? 'active' : ''}" onclick="activeGroupId=${g.id}; renderGroups();">
+                    <div style="font-weight:700;">${g.name}</div>
+                    <div style="font-size:0.78rem; color:var(--muted);">${g.description || ''}</div>
+                    <div style="font-size:0.74rem; margin-top:4px;">Tagok: ${(g.members || []).length} fő</div>
+                </div>
+            `).join('');
+
+            const activeGrp = myGroups.find(g => g.id === activeGroupId);
+            const otherUsers = Object.keys(usersCache).filter(u => !(activeGrp.members || []).includes(u));
+            const posts = groupPostsCache.filter(p => p.group_id === activeGrp.id);
+
+            document.getElementById('active-group-view').innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:14px;">
+                    <div>
+                        <h3 style="font-size:1.1rem;">${activeGrp.name}</h3>
+                        <div style="font-size:0.8rem; color:var(--mid-gray);">Tagok: ${(activeGrp.members || []).join(', ')}</div>
+                    </div>
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <select id="group-invite-select" class="form-control" style="padding:5px 8px; font-size:0.82rem;">
+                            <option value="">Felhasználó meghívása...</option>
+                            ${otherUsers.map(u => `<option value="${u}">${u}</option>`).join('')}
+                        </select>
+                        <button type="button" class="btn btn-sm btn-solid" onclick="inviteUserToGroup(${activeGrp.id})">Meghívás</button>
+                    </div>
+                </div>
+
+                <form onsubmit="postToGroup(event, ${activeGrp.id})" style="margin-bottom:16px; background:#fff; padding:12px; border-radius:4px; border:1px solid var(--border);">
+                    <div class="form-group" style="margin-bottom:8px;">
+                        <input type="text" id="group-post-text" class="form-control" placeholder="Üzleti ajánlat vagy üzenet a csoportnak...">
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <input type="text" id="group-post-source" class="form-control" style="flex:1; min-width:180px; font-family:monospace;" placeholder="Munka Forrás számsor (opcionális, pl. 84920144)">
+                        <button type="submit" class="btn btn-solid">Közzététel</button>
+                    </div>
+                </form>
+
+                <div style="max-height: 360px; overflow-y: auto;">
+                    ${posts.length === 0 ? '<p style="font-size:0.85rem; color:var(--muted);">Még nincs ajánlat vagy bejegyzés ebben a csoportban.</p>' : posts.map(p => {
+                        let jobHtml = '';
+                        if (p.job_source_code) {
+                            const linkedJob = jobsCache.find(j => j.source_code === p.job_source_code);
+                            if (linkedJob) {
+                                jobHtml = `
+                                    <div class="embedded-job">
+                                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                                            <strong>Munka Forrás #${linkedJob.source_code}: ${linkedJob.title}</strong>
+                                            <span class="badge ${linkedJob.status === 'open' ? 'badge-admin' : 'badge-user'}">${linkedJob.status === 'open' ? 'Nyitott' : 'Lezárt'}</span>
+                                        </div>
+                                        <div style="margin-top:4px; color:var(--mid-gray);">Díjazás: <strong>${formatMoney(linkedJob.reward)}</strong> | Határidő: ${linkedJob.deadline} | Kiíró: ${linkedJob.creator}</div>
+                                        ${linkedJob.status === 'open' && linkedJob.creator !== currentUser && !(linkedJob.workers || []).includes(currentUser)
+                                            ? `<button type="button" class="btn btn-sm btn-solid" style="margin-top:6px;" onclick="acceptJob(${linkedJob.id})">Munka elvállalása</button>`
+                                            : ''}
+                                    </div>
+                                `;
+                            } else {
+                                jobHtml = `<div class="embedded-job">Forráskód: <strong>${p.job_source_code}</strong> (Nem található aktív munka ezen a számon)</div>`;
+                            }
+                        }
+                        return `
+                            <div class="post-box">
+                                <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:4px;">
+                                    <strong>${p.author}</strong>
+                                    <span style="color:var(--muted);">${new Date(p.created_at).toLocaleString('hu-HU')}</span>
+                                </div>
+                                ${p.content ? `<div style="font-size:0.9rem;">${p.content}</div>` : ''}
+                                ${jobHtml}
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        // --- LOTTÓ RENDSZER ---
+        function initLottoGrid() {
+            const grid = document.getElementById('lotto-numbers-grid');
+            let html = '';
+            for (let i = 1; i <= 45; i++) {
+                html += `<button type="button" class="lotto-num" id="lnum-${i}" onclick="toggleLottoNumber(${i})">${i}</button>`;
+            }
+            grid.innerHTML = html;
+        }
+
+        function toggleLottoNumber(num) {
+            const idx = selectedLottoNumbers.indexOf(num);
+            if (idx > -1) {
+                selectedLottoNumbers.splice(idx, 1);
+            } else {
+                if (selectedLottoNumbers.length >= 5) {
+                    return showToast('Maximum 5 számot választhatsz ki!');
+                }
+                selectedLottoNumbers.push(num);
+            }
+            updateLottoGridUI();
+        }
+
+        function randomLottoPick() {
+            selectedLottoNumbers = [];
+            while (selectedLottoNumbers.length < 5) {
+                const r = Math.floor(Math.random() * 45) + 1;
+                if (!selectedLottoNumbers.includes(r)) selectedLottoNumbers.push(r);
+            }
+            updateLottoGridUI();
+        }
+
+        function updateLottoGridUI() {
+            for (let i = 1; i <= 45; i++) {
+                const el = document.getElementById(`lnum-${i}`);
+                if (el) el.classList.toggle('selected', selectedLottoNumbers.includes(i));
+            }
+        }
+
+        function getCurrentLottoRound() {
+            if (lotteryCache.length === 0) return 1;
+            const activeTicket = lotteryCache.find(t => t.status === 'active');
+            if (activeTicket) return Number(activeTicket.round_id);
+            const maxRound = Math.max(...lotteryCache.map(t => Number(t.round_id)));
+            return maxRound + 1;
+        }
+
+        async function buyLotteryTicket() {
+            if (selectedLottoNumbers.length !== 5) {
+                return showToast('Válassz ki pontosan 5 számot a szelvényhez!');
+            }
+
+            await loadAllData(true);
+            const available = getAvailableBalance(currentUser);
+            if (available < LOTTO_TICKET_PRICE) {
+                return showToast('Nincs elég elkölthető egyenleged a szelvényhez (500 Ft).');
+            }
+
+            const roundId = getCurrentLottoRound();
+            const sortedNums = [...selectedLottoNumbers].sort((a, b) => a - b);
+
+            const newBal = Number(usersCache[currentUser].balance) - LOTTO_TICKET_PRICE;
+            await fetch(`${EP_USERS}?username=eq.${encodeURIComponent(currentUser)}`, {
+                method: 'PATCH',
+                headers: apiHeaders,
+                body: JSON.stringify({ balance: newBal })
+            });
+
+            const res = await fetch(EP_LOTTERY, {
+                method: 'POST',
+                headers: apiHeaders,
+                body: JSON.stringify({
+                    round_id: roundId,
+                    username: currentUser,
+                    numbers: sortedNums,
+                    bet_amount: LOTTO_TICKET_PRICE,
+                    status: 'active'
+                })
+            });
+
+            if (res.ok) {
+                selectedLottoNumbers = [];
+                updateLottoGridUI();
+                await loadAllData(true);
+                showToast(`Lottószelvény megvéve (${sortedNums.join(', ')})!`);
+            }
+        }
+
+        async function drawLottery() {
+            if (usersCache[currentUser].role !== 'admin') return;
+            await loadAllData(true);
+
+            const roundId = getCurrentLottoRound();
+            const activeTickets = lotteryCache.filter(t => Number(t.round_id) === roundId && t.status === 'active');
+            if (activeTickets.length === 0) return showToast('Nincs aktív szelvény ebben a körben.');
+
+            const drawn = [];
+            while (drawn.length < 5) {
+                const r = Math.floor(Math.random() * 45) + 1;
+                if (!drawn.includes(r)) drawn.push(r);
+            }
+            drawn.sort((a, b) => a - b);
+
+            const jackpot = activeTickets.reduce((sum, t) => sum + Number(t.bet_amount), 0);
+
+            // Találatok számítása (legalább 2 találattól nyeremény, vagy legjobb találatok osztoznak a jackpoton)
+            let maxHits = 0;
+            const scored = activeTickets.map(t => {
+                const nums = Array.isArray(t.numbers) ? t.numbers : [];
+                const hits = nums.filter(n => drawn.includes(n)).length;
+                if (hits > maxHits) maxHits = hits;
+                return { ticket: t, hits };
+            });
+
+            const winners = maxHits >= 1 ? scored.filter(s => s.hits === maxHits) : [];
+            const prizePerWinner = winners.length > 0 ? Math.floor(jackpot / winners.length) : 0;
+
+            for (const s of scored) {
+                const isWinner = winners.some(w => w.ticket.id === s.ticket.id);
+                const winAmt = isWinner ? prizePerWinner : 0;
+
+                await fetch(`${EP_LOTTERY}?id=eq.${s.ticket.id}`, {
+                    method: 'PATCH',
+                    headers: apiHeaders,
+                    body: JSON.stringify({
+                        status: 'drawn',
+                        win_amount: winAmt,
+                        drawn_numbers: drawn
+                    })
+                });
+
+                if (winAmt > 0 && usersCache[s.ticket.username]) {
+                    const uBal = Number(usersCache[s.ticket.username].balance) + winAmt;
+                    await fetch(`${EP_USERS}?username=eq.${encodeURIComponent(s.ticket.username)}`, {
+                        method: 'PATCH',
+                        headers: apiHeaders,
+                        body: JSON.stringify({ balance: uBal })
+                    });
+                }
+            }
+
+            await loadAllData(true);
+            showToast(`Sorsolás kész! Nyerőszámok: ${drawn.join(', ')}. ${winners.length > 0 ? `Nyertes(ek): ${winners.map(w => w.ticket.username).join(', ')}` : 'Nem volt találat.'}`);
+        }
+
+        function renderLottery() {
+            const roundId = getCurrentLottoRound();
+            const activeTickets = lotteryCache.filter(t => Number(t.round_id) === roundId && t.status === 'active');
+            const jackpot = activeTickets.reduce((sum, t) => sum + Number(t.bet_amount), 0);
+
+            document.getElementById('lotto-round-badge').textContent = `${roundId}. Kör`;
+            document.getElementById('lotto-jackpot-display').textContent = `Aktuális nyereményalap: ${formatMoney(jackpot)} (${activeTickets.length} szelvény)`;
+
+            const lastDrawn = lotteryCache.find(t => t.status === 'drawn' && Array.isArray(t.drawn_numbers));
+            const lastDrawEl = document.getElementById('lotto-last-draw');
+            if (lastDrawn) {
+                lastDrawEl.innerHTML = `
+                    <div style="padding:10px; background:var(--light-bg); border:1px solid var(--border); border-radius:4px;">
+                        <div style="font-size:0.78rem; font-weight:700; margin-bottom:6px;">ELŐZŐ SORSOLÁS (${lastDrawn.round_id}. KÖR) NYERŐSZÁMAI:</div>
+                        <div>${lastDrawn.drawn_numbers.map(n => `<span class="lotto-ball">${n}</span>`).join('')}</div>
+                    </div>
+                `;
+            } else {
+                lastDrawEl.innerHTML = '';
+            }
+
+            const recentTickets = lotteryCache.slice(0, 15);
+            document.getElementById('lotto-tickets-body').innerHTML = recentTickets.map(t => `
+                <tr>
+                    <td style="font-weight:600;">${t.username} <span style="font-size:0.75rem; color:var(--muted);">(${t.round_id}. kör)</span></td>
+                    <td style="font-family:monospace;">${(t.numbers || []).join(', ')}</td>
+                    <td>${t.status === 'active'
+                        ? '<span class="badge badge-status">Játékban</span>'
+                        : (Number(t.win_amount) > 0
+                            ? `<span class="badge badge-admin">Nyert: ${formatMoney(t.win_amount)}</span>`
+                            : '<span class="badge badge-user">Nem nyert</span>')}
+                    </td>
+                </tr>
+            `).join('');
         }
 
         // --- ADMIN FUNKCIÓK ---
@@ -906,14 +2076,14 @@
             const amount = parseInt(document.getElementById('admin-amount').value);
             const roleChange = document.getElementById('admin-role-select').value;
 
-            await loadAllUsers(true);
+            await loadAllData(true);
             const targetData = usersCache[target];
             if (!targetData) return;
 
             const updates = { balance: Number(targetData.balance) + amount };
             if (roleChange !== 'keep') updates.role = roleChange;
 
-            const res = await fetch(`${REST_ENDPOINT}?username=eq.${encodeURIComponent(target)}`, {
+            const res = await fetch(`${EP_USERS}?username=eq.${encodeURIComponent(target)}`, {
                 method: 'PATCH',
                 headers: apiHeaders,
                 body: JSON.stringify(updates)
@@ -921,51 +2091,129 @@
 
             if (res.ok) {
                 e.target.reset();
-                await loadAllUsers(true);
+                await loadAllData(true);
                 showToast(`${target} adatai frissítve (${formatMoney(amount)}).`);
             } else {
                 showToast('Hiba a módosítás során.');
             }
         }
 
-        // --- MEGJELENÍTÉS ---
+        async function approveHelpRequest(reqId) {
+            if (usersCache[currentUser].role !== 'admin') return;
+            const code = generateRandomCode(12);
+
+            const res = await fetch(`${EP_HELP}?id=eq.${reqId}`, {
+                method: 'PATCH',
+                headers: apiHeaders,
+                body: JSON.stringify({ code, status: 'approved' })
+            });
+
+            if (res.ok) {
+                await loadAllData(true);
+                showToast(`12 karakteres segélykérő kulcs elküldve: ${code}`);
+            }
+        }
+
+        function renderAdminHelpRequests() {
+            const container = document.getElementById('admin-help-requests-container');
+            if (!container) return;
+
+            if (helpRequestsCache.length === 0) {
+                container.innerHTML = `<p style="font-size:0.86rem; color:var(--muted);">Nincs segélykérő kulcs igénylés.</p>`;
+                return;
+            }
+
+            container.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Igénylő</th>
+                            <th>Indoklás</th>
+                            <th>12 karakteres kulcs</th>
+                            <th>Művelet</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${helpRequestsCache.map(r => `
+                            <tr>
+                                <td style="font-weight:700;">${r.username}</td>
+                                <td>${r.reason}</td>
+                                <td style="font-family:monospace; font-weight:700;">${r.code || '—'}</td>
+                                <td>
+                                    ${r.status === 'pending'
+                                        ? `<button type="button" class="btn btn-sm btn-solid" onclick="approveHelpRequest(${r.id})">Kulcs generálása & küldése</button>`
+                                        : `<span class="badge badge-admin">Elküldve ✓</span>`}
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // --- ÖSSZESÍTETT MEGJELENÍTÉS ---
         function renderAll() {
             const user = usersCache[currentUser];
             if (!user) return;
 
+            const totalBal = Number(user.balance);
+            const lockedBal = getLockedBalance(currentUser);
+            const availBal = totalBal - lockedBal;
+            const isAdmin = user.role === 'admin';
+
             document.getElementById('header-username').textContent = user.username;
-            document.getElementById('header-role').textContent = user.role === 'admin' ? 'Adminisztrátor' : 'Ügyfél';
-            document.getElementById('header-balance').textContent = formatMoney(user.balance);
-            document.getElementById('card-balance').textContent = formatMoney(user.balance);
+            document.getElementById('header-role').textContent = isAdmin ? 'Adminisztrátor' : 'Ügyfél';
+            document.getElementById('header-balance').textContent = formatMoney(totalBal);
+
+            document.getElementById('card-balance').textContent = formatMoney(totalBal);
+            document.getElementById('card-available-info').textContent = `Elkölthető: ${formatMoney(availBal)} | Zárolva munkákra: ${formatMoney(lockedBal)}`;
             document.getElementById('card-owner').textContent = user.username.toUpperCase();
             document.getElementById('card-iban').textContent = user.iban;
 
+            // Utalás címzett lista
             const userNames = Object.keys(usersCache).sort();
             const recipientSelect = document.getElementById('tx-recipient');
             const currentSelected = recipientSelect.value;
-            recipientSelect.innerHTML = '<option value="">Válassz címzettet...</option>' + 
-                userNames.filter(u => u !== currentUser)
-                .map(u => `<option value="${u}">${u}</option>`).join('');
+            recipientSelect.innerHTML = '<option value="">Válassz címzettet...</option>' +
+                userNames.filter(u => u !== currentUser).map(u => `<option value="${u}">${u}</option>`).join('');
             recipientSelect.value = currentSelected;
 
+            // Munka szűrők legördülői
+            const personSelect = document.getElementById('filter-person');
+            const curPerson = personSelect.value;
+            personSelect.innerHTML = '<option value="">Bármelyik felhasználó</option>' +
+                userNames.map(u => `<option value="${u}">${u}</option>`).join('');
+            personSelect.value = curPerson;
+
+            const groupSelect = document.getElementById('filter-group');
+            const curGroup = groupSelect.value;
+            groupSelect.innerHTML = '<option value="">Összes csoport / mindenki</option>' +
+                groupsCache.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
+            groupSelect.value = curGroup;
+
+            // Admin felhasználó lista
             const adminSelect = document.getElementById('admin-target-user');
             const currentAdminTarget = adminSelect.value;
             adminSelect.innerHTML = userNames
                 .map(u => `<option value="${u}">${u} (Jelenleg: ${formatMoney(usersCache[u].balance)})</option>`).join('');
             if (currentAdminTarget && usersCache[currentAdminTarget]) adminSelect.value = currentAdminTarget;
 
+            // Toplista
             const sortedUsers = Object.values(usersCache).sort((a, b) => Number(b.balance) - Number(a.balance));
             document.getElementById('leaderboard-body').innerHTML = sortedUsers.map((u, idx) => {
+                const uLocked = getLockedBalance(u.username);
                 return `
                     <tr>
                         <td style="font-weight: 700;">${idx + 1}.</td>
                         <td style="font-weight: 600;">${u.username}</td>
                         <td><span class="badge ${u.role === 'admin' ? 'badge-admin' : 'badge-user'}">${u.role === 'admin' ? 'Admin' : 'Ügyfél'}</span></td>
                         <td style="font-weight: 800; font-variant-numeric: tabular-nums;">${formatMoney(u.balance)}</td>
+                        <td style="color: var(--muted); font-variant-numeric: tabular-nums;">${formatMoney(uLocked)}</td>
                     </tr>
                 `;
             }).join('');
 
+            // Admin lista
             const admins = Object.values(usersCache).filter(u => u.role === 'admin');
             document.getElementById('admin-list-container').innerHTML = admins.map(a => `
                 <div style="border: 1px solid var(--border); padding: 16px; border-radius: 4px; background: var(--light-bg);">
@@ -975,12 +2223,19 @@
                 </div>
             `).join('');
 
-            document.getElementById('admin-control-panel').style.display = user.role === 'admin' ? 'block' : 'none';
+            document.getElementById('admin-control-panel').style.display = isAdmin ? 'block' : 'none';
+            document.getElementById('admin-draw-lotto-btn').style.display = isAdmin ? 'inline-flex' : 'none';
+
+            renderJobs();
+            renderGroups();
+            renderLottery();
+            if (isAdmin) renderAdminHelpRequests();
         }
 
         window.onload = async () => {
+            initLottoGrid();
             switchAuthTab('login');
-            const ok = await loadAllUsers();
+            const ok = await loadAllData();
             if (ok) {
                 const savedUser = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
                 if (savedUser && usersCache[savedUser]) {
@@ -988,8 +2243,8 @@
                 }
             }
             setInterval(() => {
-                if (currentUser) loadAllUsers(true);
-            }, 5000);
+                loadAllData(true);
+            }, 4000);
         };
     </script>
 </body>
