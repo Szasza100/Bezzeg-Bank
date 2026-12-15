@@ -646,6 +646,9 @@
                         <span>Emlékezzen rám (automatikus belépés)</span>
                     </label>
                     <button type="submit" class="btn btn-primary">Számlanyitás (0 Ft)</button>
+                    <div id="user-limit-info" style="font-size: 0.76rem; color: var(--muted); margin-top: 8px; text-align: center;">
+                        Regisztrált felhasználók: 0 / 1 500 fő
+                    </div>
                 </form>
 
                 <!-- Segélykérő kulcs -->
@@ -901,9 +904,12 @@
                             <h2 class="card-title">Bezzeg Lottó – Számválasztás (5 / 45)</h2>
                             <span class="badge badge-status" id="lotto-round-badge">1. Kör</span>
                         </div>
-                        <p style="font-size: 0.86rem; color: var(--mid-gray); margin-bottom: 10px;">
+                        <p style="font-size: 0.86rem; color: var(--mid-gray); margin-bottom: 8px;">
                             Válassz ki <strong>5 számot</strong> (1–45)! Egy szelvény ára: <strong>500 Ft</strong>, ami közvetlenül a nyereményalapot növeli.
                         </p>
+                        <div style="font-size: 0.82rem; color: var(--muted); margin-bottom: 10px;" id="lotto-countdown-display">
+                            Automatikus sorsolás: minden egész órakor
+                        </div>
                         <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 8px;" id="lotto-jackpot-display">
                             Aktuális nyereményalap: 0 Ft
                         </div>
@@ -916,8 +922,8 @@
 
                     <div class="card" style="margin-bottom: 0;">
                         <div class="card-header">
-                            <h2 class="card-title">Aktuális szelvények & Sorsolás</h2>
-                            <button type="button" id="admin-draw-lotto-btn" class="btn btn-sm btn-solid" style="display:none;" onclick="drawLottery()">Sorsolás indítása (Admin)</button>
+                            <h2 class="card-title">Aktuális szelvények & Óránkénti sorsolás</h2>
+                            <button type="button" id="admin-draw-lotto-btn" class="btn btn-sm btn-solid" style="display:none;" onclick="drawLottery(false)">Azonnali sorsolás (Admin)</button>
                         </div>
                         <div id="lotto-last-draw" style="margin-bottom: 14px;"></div>
                         <div style="max-height: 320px; overflow-y: auto;">
@@ -941,7 +947,7 @@
                 <div class="card">
                     <div class="card-header">
                         <h2 class="card-title">Vagyoni Toplista & Elszámolási Táblázat</h2>
-                        <span style="font-size: 0.82rem; color: var(--muted);">Napi belépési jutalom: +500 Ft / nap</span>
+                        <span style="font-size: 0.82rem; color: var(--muted);">Napi jutalom: +500 Ft/nap | Óránkénti jutalom: +50 Ft/óra | Létszám: <span id="leaderboard-user-count">0</span> / 1 500</span>
                     </div>
                     <div style="overflow-x: auto;">
                         <table>
@@ -1013,7 +1019,7 @@
 
         <footer>
             &copy; 2026 <strong>Bezzeg Bank</strong> — Bezzeg Stúdió – Pénzügyi felület. <br>
-            <span style="font-size: 0.75rem;">Belső elszámolási rendszer: minden tranzakció, munka és lottó virtuális egyenlegen történik.</span>
+            <span style="font-size: 0.75rem;">Belső elszámolási rendszer: minden tranzakció, munka és lottó virtuális egyenlegen történik (Max. 1 500 fő).</span>
         </footer>
     </div>
 
@@ -1030,7 +1036,9 @@
         const EP_LOTTERY = `${SUPABASE_URL}/rest/v1/bezzeg_lottery`;
         const EP_HELP = `${SUPABASE_URL}/rest/v1/bezzeg_help_requests`;
 
+        const MAX_USERS = 1500;
         const NAPI_JUTALOM = 500;
+        const ORANKENTI_JUTALOM = 50;
         const LOTTO_TICKET_PRICE = 500;
         const SESSION_KEY = 'bezzeg_bank_supabase_user';
 
@@ -1047,6 +1055,8 @@
         let sliderUserTouched = false;
         let activeHelpRequestId = null;
         let verifiedTargetUsername = null;
+        let isDrawingLotto = false;
+        let isClaimingReward = false;
 
         const apiHeaders = {
             'apikey': SUPABASE_KEY,
@@ -1068,6 +1078,12 @@
 
         function getTodayStr() {
             return new Date().toLocaleDateString('hu-HU');
+        }
+
+        // Aktuális óra azonosító (pl. "2026. 12. 15.|19")
+        function getCurrentHourStamp() {
+            const now = new Date();
+            return `${now.toLocaleDateString('hu-HU')}|${now.getHours()}`;
         }
 
         function generateRandomCode(len = 12) {
@@ -1117,7 +1133,8 @@
         // --- ADATBÁZIS SZINKRONIZÁLÁS ---
         async function loadAllData(silent = false) {
             try {
-                const resUsers = await fetch(`${EP_USERS}?select=*`, { headers: apiHeaders });
+                // limit=1500 biztosítja, hogy a Supabase 1000-es alaplimitje felett is betöltse az összes fiókot
+                const resUsers = await fetch(`${EP_USERS}?select=*&limit=${MAX_USERS}`, { headers: apiHeaders });
                 if (!resUsers.ok) {
                     if (!silent) document.getElementById('db-status').textContent = `Szerver hiba (${resUsers.status})`;
                     return false;
@@ -1128,14 +1145,19 @@
                 usersCache = {};
                 uData.forEach(u => { usersCache[u.username] = u; });
 
-                if (currentUser && usersCache[currentUser] && oldBal !== null) {
+                const totalUsersCount = Object.keys(usersCache).length;
+                const limitEl = document.getElementById('user-limit-info');
+                if (limitEl) {
+                    limitEl.textContent = `Regisztrált felhasználók: ${totalUsersCount.toLocaleString('hu-HU')} / ${MAX_USERS.toLocaleString('hu-HU')} fő`;
+                }
+
+                if (currentUser && usersCache[currentUser] && oldBal !== null && !isClaimingReward) {
                     const newBal = Number(usersCache[currentUser].balance);
                     if (newBal > oldBal) {
                         showToast(`Jóváírás érkezett a számládra: +${formatMoney(newBal - oldBal)}`);
                     }
                 }
 
-                // További modulok párhuzamos lekérése
                 const [rJobs, rGroups, rPosts, rLotto, rHelp] = await Promise.all([
                     fetch(`${EP_JOBS}?select=*&order=created_at.desc`, { headers: apiHeaders }),
                     fetch(`${EP_GROUPS}?select=*&order=created_at.desc`, { headers: apiHeaders }),
@@ -1152,12 +1174,13 @@
 
                 document.getElementById('db-status').textContent = 'Kapcsolódva a szerverhez';
 
-                // Ha a belépő képernyőn épp várja a segélykérő kulcsot
                 if (!currentUser && activeHelpRequestId) {
                     checkActiveHelpRequestStatus();
                 }
 
                 if (currentUser && usersCache[currentUser]) {
+                    await checkAndGrantPeriodicRewards(currentUser);
+                    await checkHourlyLotteryDraw();
                     renderAll();
                 }
                 return true;
@@ -1168,24 +1191,52 @@
             }
         }
 
-        // --- AUTOMATIKUS NAPI BELÉPÉSI JUTALOM ---
-        async function checkAndGrantDailyReward(username) {
+        // --- AUTOMATIKUS NAPI (+500 FT) ÉS ÓRÁNKÉNTI (+50 FT) JUTALOM ---
+        async function checkAndGrantPeriodicRewards(username) {
+            if (isClaimingReward) return;
             const user = usersCache[username];
             if (!user) return;
+
             const today = getTodayStr();
+            const currentHourStamp = getCurrentHourStamp();
+            const storedRaw = String(user.last_daily_date || '');
+            const storedDay = storedRaw.split('|')[0];
 
-            if (user.last_daily_date !== today) {
-                const newBalance = Number(user.balance) + NAPI_JUTALOM;
-                const res = await fetch(`${EP_USERS}?username=eq.${encodeURIComponent(username)}`, {
-                    method: 'PATCH',
-                    headers: apiHeaders,
-                    body: JSON.stringify({ balance: newBalance, last_daily_date: today })
-                });
+            let bonusToAdd = 0;
+            let messages = [];
 
-                if (res.ok) {
-                    user.balance = newBalance;
-                    user.last_daily_date = today;
-                    showToast(`Napi belépési jutalom jóváírva: +${formatMoney(NAPI_JUTALOM)}`);
+            // 1. Napi jutalom ellenőrzése (+500 Ft)
+            if (storedDay !== today) {
+                bonusToAdd += NAPI_JUTALOM;
+                messages.push(`Napi jutalom (+${formatMoney(NAPI_JUTALOM)})`);
+            }
+
+            // 2. Óránkénti jutalom ellenőrzése (+50 Ft)
+            if (storedRaw !== currentHourStamp) {
+                bonusToAdd += ORANKENTI_JUTALOM;
+                messages.push(`Óránkénti jutalom (+${formatMoney(ORANKENTI_JUTALOM)})`);
+            }
+
+            if (bonusToAdd > 0) {
+                isClaimingReward = true;
+                try {
+                    const newBalance = Number(user.balance) + bonusToAdd;
+                    const res = await fetch(`${EP_USERS}?username=eq.${encodeURIComponent(username)}`, {
+                        method: 'PATCH',
+                        headers: apiHeaders,
+                        body: JSON.stringify({
+                            balance: newBalance,
+                            last_daily_date: currentHourStamp
+                        })
+                    });
+
+                    if (res.ok) {
+                        user.balance = newBalance;
+                        user.last_daily_date = currentHourStamp;
+                        showToast(`Jóváírva: ${messages.join(' és ')}!`);
+                    }
+                } finally {
+                    isClaimingReward = false;
                 }
             }
         }
@@ -1227,7 +1278,7 @@
                 `;
                 showToast('Segélykérő kérelem elküldve az adminoknak.');
             } else {
-                showToast('Hiba történt a kérelem küldésekor. Ellenőrizd az SQL táblákat!');
+                showToast('Hiba történt a kérelem küldésekor.');
             }
         }
 
@@ -1297,6 +1348,11 @@
             const ok = await loadAllData();
             if (!ok) return showToast('Nem sikerült elérni az adatbázist.');
 
+            // MAX 1500 FELHASZNÁLÓ ELLENŐRZÉSE
+            if (Object.keys(usersCache).length >= MAX_USERS) {
+                return showToast(`A rendszer elérte a maximális ${MAX_USERS.toLocaleString('hu-HU')} fős létszámkorlátot! Új regisztráció jelenleg nem lehetséges.`);
+            }
+
             if (usersCache[u]) return showToast('Ez a felhasználónév már foglalt.');
 
             const randomIban = `BZ01-${Math.floor(1000+Math.random()*9000)}-${Math.floor(1000+Math.random()*9000)}`;
@@ -1306,7 +1362,7 @@
                 balance: 0,
                 role: 'user',
                 iban: randomIban,
-                last_daily_date: getTodayStr()
+                last_daily_date: getCurrentHourStamp()
             };
 
             const res = await fetch(EP_USERS, {
@@ -1335,7 +1391,7 @@
             document.getElementById('app-screen').style.display = 'flex';
 
             if (!isNewReg) {
-                await checkAndGrantDailyReward(username);
+                await checkAndGrantPeriodicRewards(username);
             }
             renderAll();
         }
@@ -1357,14 +1413,14 @@
             btn.classList.add('active');
         }
 
-        // --- ÁTUTALÁS (ZÁROLT ÖSSZEG FIGYELEMBEVÉTELÉVEL) ---
+        // --- ÁTUTALÁS ---
         async function handleTransfer(e) {
             e.preventDefault();
             const to = document.getElementById('tx-recipient').value;
             const amount = parseInt(document.getElementById('tx-amount').value);
             const msg = document.getElementById('tx-message').value.trim();
 
-            if (!to || to === currentUser) return showToast('Válassz érvénytelen helyett érvényes címzettet.');
+            if (!to || to === currentUser) return showToast('Válassz érvényes címzettet.');
             if (isNaN(amount) || amount <= 0) return showToast('Érvénytelen összeg.');
 
             await loadAllData(true);
@@ -1495,14 +1551,12 @@
             const totalPay = perWorkerPay * workers.length;
             const creatorNewBal = Number(usersCache[currentUser].balance) - totalPay;
 
-            // Hirdető egyenlegének csökkentése
             await fetch(`${EP_USERS}?username=eq.${encodeURIComponent(currentUser)}`, {
                 method: 'PATCH',
                 headers: apiHeaders,
                 body: JSON.stringify({ balance: Math.max(0, creatorNewBal) })
             });
 
-            // Elvállalók kifizetése
             for (const w of workers) {
                 if (usersCache[w]) {
                     const wNewBal = Number(usersCache[w].balance) + perWorkerPay;
@@ -1514,7 +1568,6 @@
                 }
             }
 
-            // Munka lezárása (ez automatikusan feloldja a maradék zárolást is)
             await fetch(`${EP_JOBS}?id=eq.${jobId}`, {
                 method: 'PATCH',
                 headers: apiHeaders,
@@ -1781,7 +1834,6 @@
         }
 
         function renderGroups() {
-            // Meghívók listája
             const myInvites = groupsCache.filter(g => Array.isArray(g.invited) && g.invited.includes(currentUser));
             const invitesEl = document.getElementById('group-invites-container');
             if (myInvites.length === 0) {
@@ -1798,7 +1850,6 @@
                 `).join('');
             }
 
-            // Saját csoportok (ahol tag vagyok)
             const myGroups = groupsCache.filter(g => Array.isArray(g.members) && g.members.includes(currentUser));
             const listEl = document.getElementById('my-groups-list');
 
@@ -1886,7 +1937,7 @@
             `;
         }
 
-        // --- LOTTÓ RENDSZER ---
+        // --- LOTTÓ RENDSZER (ÓRÁNKÉNTI AUTOMATIKUS SORSOLÁSSAL) ---
         function initLottoGrid() {
             const grid = document.getElementById('lotto-numbers-grid');
             let html = '';
@@ -1933,6 +1984,33 @@
             return maxRound + 1;
         }
 
+        function updateLottoCountdown() {
+            const el = document.getElementById('lotto-countdown-display');
+            if (!el) return;
+            const now = new Date();
+            const minsLeft = 59 - now.getMinutes();
+            const secsLeft = 59 - now.getSeconds();
+            const nextHour = (now.getHours() + 1) % 24;
+            el.textContent = `Következő óránkénti sorsolás (${String(nextHour).padStart(2, '0')}:00): ${minsLeft} perc ${String(secsLeft).padStart(2, '0')} mp múlva`;
+        }
+
+        // Automatikusan ellenőrzi, hogy lejárt-e az előző óra szelvényeinek ideje
+        async function checkHourlyLotteryDraw() {
+            if (isDrawingLotto) return;
+            const roundId = getCurrentLottoRound();
+            const activeTickets = lotteryCache.filter(t => Number(t.round_id) === roundId && t.status === 'active');
+            if (activeTickets.length === 0) return;
+
+            const now = new Date();
+            const currentHourStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours(), 0, 0, 0).getTime();
+
+            // Ha a kör legrégebbi aktív szelvényét az előző órában (vagy korábban) vették, most sorsolunk!
+            const oldestTicketTime = Math.min(...activeTickets.map(t => new Date(t.created_at).getTime()));
+            if (oldestTicketTime < currentHourStart) {
+                await drawLottery(true);
+            }
+        }
+
         async function buyLotteryTicket() {
             if (selectedLottoNumbers.length !== 5) {
                 return showToast('Válassz ki pontosan 5 számot a szelvényhez!');
@@ -1970,65 +2048,74 @@
                 selectedLottoNumbers = [];
                 updateLottoGridUI();
                 await loadAllData(true);
-                showToast(`Lottószelvény megvéve (${sortedNums.join(', ')})!`);
+                showToast(`Lottószelvény megvéve (${sortedNums.join(', ')})! Sorsolás egész órakor.`);
             }
         }
 
-        async function drawLottery() {
-            if (usersCache[currentUser].role !== 'admin') return;
-            await loadAllData(true);
+        async function drawLottery(isAuto = false) {
+            if (!isAuto && usersCache[currentUser].role !== 'admin') return;
+            if (isDrawingLotto) return;
+            isDrawingLotto = true;
 
-            const roundId = getCurrentLottoRound();
-            const activeTickets = lotteryCache.filter(t => Number(t.round_id) === roundId && t.status === 'active');
-            if (activeTickets.length === 0) return showToast('Nincs aktív szelvény ebben a körben.');
+            try {
+                if (!isAuto) await loadAllData(true);
 
-            const drawn = [];
-            while (drawn.length < 5) {
-                const r = Math.floor(Math.random() * 45) + 1;
-                if (!drawn.includes(r)) drawn.push(r);
-            }
-            drawn.sort((a, b) => a - b);
+                const roundId = getCurrentLottoRound();
+                const activeTickets = lotteryCache.filter(t => Number(t.round_id) === roundId && t.status === 'active');
+                if (activeTickets.length === 0) {
+                    if (!isAuto) showToast('Nincs aktív szelvény ebben a körben.');
+                    return;
+                }
 
-            const jackpot = activeTickets.reduce((sum, t) => sum + Number(t.bet_amount), 0);
+                const drawn = [];
+                while (drawn.length < 5) {
+                    const r = Math.floor(Math.random() * 45) + 1;
+                    if (!drawn.includes(r)) drawn.push(r);
+                }
+                drawn.sort((a, b) => a - b);
 
-            // Találatok számítása (legalább 2 találattól nyeremény, vagy legjobb találatok osztoznak a jackpoton)
-            let maxHits = 0;
-            const scored = activeTickets.map(t => {
-                const nums = Array.isArray(t.numbers) ? t.numbers : [];
-                const hits = nums.filter(n => drawn.includes(n)).length;
-                if (hits > maxHits) maxHits = hits;
-                return { ticket: t, hits };
-            });
+                const jackpot = activeTickets.reduce((sum, t) => sum + Number(t.bet_amount), 0);
 
-            const winners = maxHits >= 1 ? scored.filter(s => s.hits === maxHits) : [];
-            const prizePerWinner = winners.length > 0 ? Math.floor(jackpot / winners.length) : 0;
-
-            for (const s of scored) {
-                const isWinner = winners.some(w => w.ticket.id === s.ticket.id);
-                const winAmt = isWinner ? prizePerWinner : 0;
-
-                await fetch(`${EP_LOTTERY}?id=eq.${s.ticket.id}`, {
-                    method: 'PATCH',
-                    headers: apiHeaders,
-                    body: JSON.stringify({
-                        status: 'drawn',
-                        win_amount: winAmt,
-                        drawn_numbers: drawn
-                    })
+                let maxHits = 0;
+                const scored = activeTickets.map(t => {
+                    const nums = Array.isArray(t.numbers) ? t.numbers : [];
+                    const hits = nums.filter(n => drawn.includes(n)).length;
+                    if (hits > maxHits) maxHits = hits;
+                    return { ticket: t, hits };
                 });
 
-                if (winAmt > 0 && usersCache[s.ticket.username]) {
-                    const uBal = Number(usersCache[s.ticket.username].balance) + winAmt;
-                    await fetch(`${EP_USERS}?username=eq.${encodeURIComponent(s.ticket.username)}`, {
+                const winners = maxHits >= 1 ? scored.filter(s => s.hits === maxHits) : [];
+                const prizePerWinner = winners.length > 0 ? Math.floor(jackpot / winners.length) : 0;
+
+                for (const s of scored) {
+                    const isWinner = winners.some(w => w.ticket.id === s.ticket.id);
+                    const winAmt = isWinner ? prizePerWinner : 0;
+
+                    await fetch(`${EP_LOTTERY}?id=eq.${s.ticket.id}`, {
                         method: 'PATCH',
                         headers: apiHeaders,
-                        body: JSON.stringify({ balance: uBal })
+                        body: JSON.stringify({
+                            status: 'drawn',
+                            win_amount: winAmt,
+                            drawn_numbers: drawn
+                        })
                     });
-                }
-            }
 
-            await loadAllData(true);
-            showToast(`Sorsolás kész! Nyerőszámok: ${drawn.join(', ')}. ${winners.length > 0 ? `Nyertes(ek): ${winners.map(w => w.ticket.username).join(', ')}` : 'Nem volt találat.'}`);
+                    if (winAmt > 0 && usersCache[s.ticket.username]) {
+                        const uBal = Number(usersCache[s.ticket.username].balance) + winAmt;
+                        await fetch(`${EP_USERS}?username=eq.${encodeURIComponent(s.ticket.username)}`, {
+                            method: 'PATCH',
+                            headers: apiHeaders,
+                            body: JSON.stringify({ balance: uBal })
+                        });
+                    }
+                }
+
+                if (!isAuto) await loadAllData(true);
+                showToast(`${isAuto ? 'Óránkénti lottósorsolás lezajlott!' : 'Sorsolás kész!'} Nyerőszámok: ${drawn.join(', ')}. ${winners.length > 0 ? `Nyertes(ek): ${winners.map(w => w.ticket.username).join(', ')}` : 'Nem volt találat.'}`);
+            } finally {
+                isDrawingLotto = false;
+            }
         }
 
         function renderLottery() {
@@ -2038,6 +2125,7 @@
 
             document.getElementById('lotto-round-badge').textContent = `${roundId}. Kör`;
             document.getElementById('lotto-jackpot-display').textContent = `Aktuális nyereményalap: ${formatMoney(jackpot)} (${activeTickets.length} szelvény)`;
+            updateLottoCountdown();
 
             const lastDrawn = lotteryCache.find(t => t.status === 'drawn' && Array.isArray(t.drawn_numbers));
             const lastDrawEl = document.getElementById('lotto-last-draw');
@@ -2170,15 +2258,15 @@
             document.getElementById('card-owner').textContent = user.username.toUpperCase();
             document.getElementById('card-iban').textContent = user.iban;
 
-            // Utalás címzett lista
             const userNames = Object.keys(usersCache).sort();
+            document.getElementById('leaderboard-user-count').textContent = userNames.length.toLocaleString('hu-HU');
+
             const recipientSelect = document.getElementById('tx-recipient');
             const currentSelected = recipientSelect.value;
             recipientSelect.innerHTML = '<option value="">Válassz címzettet...</option>' +
                 userNames.filter(u => u !== currentUser).map(u => `<option value="${u}">${u}</option>`).join('');
             recipientSelect.value = currentSelected;
 
-            // Munka szűrők legördülői
             const personSelect = document.getElementById('filter-person');
             const curPerson = personSelect.value;
             personSelect.innerHTML = '<option value="">Bármelyik felhasználó</option>' +
@@ -2191,14 +2279,12 @@
                 groupsCache.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
             groupSelect.value = curGroup;
 
-            // Admin felhasználó lista
             const adminSelect = document.getElementById('admin-target-user');
             const currentAdminTarget = adminSelect.value;
             adminSelect.innerHTML = userNames
                 .map(u => `<option value="${u}">${u} (Jelenleg: ${formatMoney(usersCache[u].balance)})</option>`).join('');
             if (currentAdminTarget && usersCache[currentAdminTarget]) adminSelect.value = currentAdminTarget;
 
-            // Toplista
             const sortedUsers = Object.values(usersCache).sort((a, b) => Number(b.balance) - Number(a.balance));
             document.getElementById('leaderboard-body').innerHTML = sortedUsers.map((u, idx) => {
                 const uLocked = getLockedBalance(u.username);
@@ -2213,7 +2299,6 @@
                 `;
             }).join('');
 
-            // Admin lista
             const admins = Object.values(usersCache).filter(u => u.role === 'admin');
             document.getElementById('admin-list-container').innerHTML = admins.map(a => `
                 <div style="border: 1px solid var(--border); padding: 16px; border-radius: 4px; background: var(--light-bg);">
@@ -2245,6 +2330,9 @@
             setInterval(() => {
                 loadAllData(true);
             }, 4000);
+            setInterval(() => {
+                if (currentUser) updateLottoCountdown();
+            }, 1000);
         };
     </script>
 </body>
